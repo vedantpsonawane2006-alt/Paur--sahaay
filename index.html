@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahayak AI — Empowering Communities</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --bg:      #0c0e18;
+  --bg2:     #111422;
+  --bg3:     #161929;
+  --card:    #1b1f30;
+  --card2:   #212540;
+  --edge:    rgba(255,255,255,0.06);
+  --edge2:   rgba(255,255,255,0.11);
+
+  --teal:  #2dd4bf;
+  --teal2: #0d9488;
+  --blue:  #60a5fa;
+  --indigo:#818cf8;
+  --violet:#a855f7;
+  --pink:  #ec4899;
+  --rose:  #f43f5e;
+  --amber: #f59e0b;
+  --green: #22c55e;
+  --orange:#f97316;
+
+  --t1: #f1f5f9;
+  --t2: #94a3b8;
+  --t3: #475569;
+  --t4: #1e293b;
+
+  --ease: cubic-bezier(.16,1,.3,1);
+  --dur: .22s;
+  --r: 14px;
+  --r2: 20px;
+  --r3: 28px;
+}
+
+/* ═══════════════════════════════════════
+   BASE
+═══════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--t1);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* background mesh */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 10%, rgba(45,212,191,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(168,85,247,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 30%, rgba(96,165,250,.05) 0%, transparent 60%);
+}
+
+.z1{position:relative;z-index:1;}
+img{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--edge2);border-radius:3px;}
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════ */
+.display{font-family:'Lora',Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;}
+.display em{font-style:italic;color:var(--teal);}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.65rem 1.4rem;border-radius:var(--r);border:none;
+  font-size:.875rem;font-weight:600;transition:all var(--dur) var(--ease);
+  cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .18s;}
+.btn:hover::after{background:rgba(255,255,255,.07);}
+.btn:active{transform:scale(.98);}
+
+.btn-primary{background:linear-gradient(135deg,var(--teal2),var(--indigo));color:#fff;box-shadow:0 2px 16px rgba(13,148,136,.28);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(13,148,136,.36);}
+.btn-ghost{background:var(--card);border:1px solid var(--edge2);color:var(--t2);}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--t1);}
+.btn-career{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 2px 16px rgba(236,72,153,.25);}
+.btn-career:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(236,72,153,.35);}
+.btn-sm{padding:.45rem 1rem;font-size:.8rem;}
+.btn-lg{padding:.85rem 2rem;font-size:1rem;}
+.btn-full{width:100%;}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:var(--r);background:var(--card);border:1px solid var(--edge);color:var(--t2);}
+.btn-icon:hover{border-color:var(--edge2);color:var(--t1);}
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:64px;
+  background:rgba(12,14,24,.82);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--edge);
+  display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;width:100%;padding:0 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.nav-logo{display:flex;align-items:center;gap:.65rem;cursor:pointer;}
+.nav-logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  display:grid;place-items:center;font-size:1.05rem;flex-shrink:0;
+}
+.nav-logo-name{font-family:'Lora',serif;font-size:1.2rem;font-weight:600;color:var(--t1);}
+.nav-logo-name b{color:var(--teal);font-weight:600;}
+
+.nav-links{display:flex;align-items:center;list-style:none;gap:.15rem;}
+.nav-links li a{
+  display:flex;align-items:center;gap:.35rem;
+  padding:.42rem .8rem;border-radius:10px;
+  font-size:.82rem;font-weight:500;color:var(--t2);
+  transition:all var(--dur);cursor:pointer;
+}
+.nav-links li a:hover{color:var(--t1);background:rgba(255,255,255,.05);}
+.nav-links li a.active{color:var(--t1);background:rgba(255,255,255,.07);}
+.nav-links li a.nav-voice{color:var(--teal);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.18);}
+.nav-links li a.nav-voice:hover,.nav-links li a.nav-voice.active{background:rgba(45,212,191,.16);}
+
+/* Nav user button */
+.nav-user-btn{
+  display:flex;align-items:center;gap:.45rem;
+  background:var(--card);border:1px solid var(--edge2);
+  border-radius:100px;padding:.28rem .85rem .28rem .32rem;
+  cursor:pointer;transition:all var(--dur);
+  font-family:inherit;font-size:.8rem;font-weight:600;color:var(--t2);
+}
+.nav-user-btn:hover{border-color:rgba(45,212,191,.35);color:var(--t1);}
+.nav-user-btn.logged{border-color:rgba(45,212,191,.3);color:var(--teal);}
+.nav-user-av{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  display:grid;place-items:center;font-size:.75rem;font-weight:700;
+  color:#fff;flex-shrink:0;
+}
+
+/* ════════════════════════════
+   LOGIN / AUTH MODAL
+════════════════════════════ */
+.auth-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.auth-overlay.open{opacity:1;pointer-events:all;}
+.auth-modal{
+  background:var(--card);border:1px solid var(--edge2);
+  border-radius:var(--r3);padding:2.25rem;width:100%;max-width:420px;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+  transform:scale(.94) translateY(8px);
+  transition:transform .35s var(--ease);
+}
+.auth-overlay.open .auth-modal{transform:scale(1) translateY(0);}
+.auth-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;}
+.auth-logo{display:flex;align-items:center;gap:.55rem;}
+.auth-logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;font-size:.95rem;}
+.auth-logo-name{font-family:'Lora',serif;font-size:1.1rem;font-weight:600;}
+.auth-close{background:none;border:none;color:var(--t3);cursor:pointer;font-size:1.2rem;transition:color var(--dur);width:32px;height:32px;display:grid;place-items:center;border-radius:8px;}
+.auth-close:hover{color:var(--t1);background:rgba(255,255,255,.06);}
+.auth-tabs{display:flex;background:var(--bg3);border-radius:var(--r);padding:4px;gap:3px;margin-bottom:1.75rem;}
+.auth-tab{flex:1;background:none;border:none;color:var(--t3);font-family:inherit;font-size:.845rem;font-weight:600;padding:.46rem;border-radius:calc(var(--r) - 2px);cursor:pointer;transition:all var(--dur);}
+.auth-tab:hover{color:var(--t2);}
+.auth-tab.active{background:var(--card2);color:var(--t1);box-shadow:0 1px 4px rgba(0,0,0,.35);}
+.auth-title{font-family:'Lora',serif;font-size:1.25rem;font-weight:600;margin-bottom:.35rem;}
+.auth-sub{font-size:.82rem;color:var(--t2);margin-bottom:1.5rem;}
+.auth-form-group{margin-bottom:1rem;}
+.auth-label{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);margin-bottom:.38rem;display:block;}
+.auth-input{
+  width:100%;background:var(--bg3);border:1px solid var(--edge);
+  border-radius:var(--r);padding:.76rem 1rem;color:var(--t1);
+  font-family:inherit;font-size:.875rem;outline:none;
+  transition:border-color var(--dur);
+}
+.auth-input::placeholder{color:var(--t3);}
+.auth-input:focus{border-color:rgba(45,212,191,.4);}
+.auth-btn-main{
+  width:100%;height:46px;border:none;border-radius:var(--r);
+  background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  color:#fff;font-family:inherit;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .2s var(--ease);margin-top:.5rem;
+  box-shadow:0 2px 14px rgba(13,148,136,.28);
+}
+.auth-btn-main:hover{transform:translateY(-1px);box-shadow:0 5px 20px rgba(13,148,136,.38);}
+.auth-divider{text-align:center;color:var(--t3);font-size:.78rem;margin:1.1rem 0;position:relative;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:43%;height:1px;background:var(--edge);}
+.auth-divider::before{left:0;}.auth-divider::after{right:0;}
+.auth-soc-btn{
+  width:100%;height:42px;background:var(--bg3);border:1px solid var(--edge);
+  border-radius:var(--r);color:var(--t2);font-family:inherit;font-size:.835rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:all var(--dur);margin-bottom:.5rem;
+}
+.auth-soc-btn:hover{border-color:var(--edge2);color:var(--t1);}
+
+/* Profile view inside modal */
+.profile-view{text-align:center;}
+.profile-big-av{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:#fff;
+  margin:0 auto .875rem;box-shadow:0 0 0 4px rgba(13,148,136,.18);
+}
+.profile-name-lg{font-size:1.05rem;font-weight:700;margin-bottom:.2rem;}
+.profile-email-lg{font-size:.82rem;color:var(--t2);margin-bottom:1.35rem;}
+.profile-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1.35rem;}
+.ps-card{background:var(--bg3);border-radius:var(--r);padding:.75rem;text-align:center;}
+.ps-n{font-size:1.2rem;font-weight:800;color:var(--teal);}
+.ps-l{font-size:.67rem;color:var(--t3);margin-top:.1rem;}
+.profile-rows{text-align:left;margin-bottom:1.25rem;}
+.pr-row{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--edge);font-size:.845rem;}
+.pr-row:last-child{border:none;}
+.btn-signout{
+  width:100%;height:40px;background:rgba(244,63,94,.08);
+  border:1px solid rgba(244,63,94,.2);border-radius:var(--r);
+  color:var(--rose);font-family:inherit;font-size:.875rem;font-weight:700;
+  cursor:pointer;transition:all var(--dur);
+}
+.btn-signout:hover{background:rgba(244,63,94,.15);}
+
+/* ════════════════════════════
+   VOICE ASSISTANT PAGE
+════════════════════════════ */
+.voice-page-inner{
+  max-width:720px;margin:0 auto;
+  padding:3rem 1.5rem 5rem;
+  display:flex;flex-direction:column;align-items:center;gap:1.75rem;
+}
+@keyframes vRise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.voice-page-inner>*{animation:vRise .5s var(--ease) both;}
+.voice-page-inner>*:nth-child(1){animation-delay:.04s;}
+.voice-page-inner>*:nth-child(2){animation-delay:.1s;}
+.voice-page-inner>*:nth-child(3){animation-delay:.16s;}
+.voice-page-inner>*:nth-child(4){animation-delay:.22s;}
+.voice-page-inner>*:nth-child(5){animation-delay:.28s;}
+
+.vp-headline{text-align:center;}
+.vp-headline h1{
+  font-family:'Lora',serif;font-size:clamp(1.9rem,5vw,2.9rem);
+  font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:.5rem;
+}
+.vp-headline h1 em{font-style:italic;color:var(--teal);}
+.vp-headline p{color:var(--t2);font-size:.9rem;font-weight:300;}
+.vp-lang-chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:.65rem;background:rgba(45,212,191,.07);
+  border:1px solid rgba(45,212,191,.18);color:var(--teal);
+  font-size:.72rem;font-weight:600;padding:.26rem .8rem;border-radius:100px;
+}
+.vp-lang-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:blink 2s ease infinite;}
+
+/* The big orb */
+.orb-zone{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.big-orb-wrap{position:relative;width:180px;height:180px;cursor:pointer;user-select:none;}
+
+/* rings */
+.borb-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(45,212,191,.1);
+  animation:borgExpand 3.2s ease-out infinite;pointer-events:none;
+}
+.borb-ring:nth-child(1){inset:0;}
+.borb-ring:nth-child(2){inset:-15px;animation-delay:.7s;border-color:rgba(45,212,191,.07);}
+.borb-ring:nth-child(3){inset:-32px;animation-delay:1.4s;border-color:rgba(45,212,191,.04);}
+@keyframes borgExpand{0%{transform:scale(.9);opacity:0;}25%{opacity:1;}100%{transform:scale(1.14);opacity:0;}}
+.borb-ring.rls{border-color:rgba(244,63,94,.3);animation-duration:1s;}
+.borb-ring.rls:nth-child(2){animation-delay:.25s;}
+.borb-ring.rls:nth-child(3){animation-delay:.5s;}
+.borb-ring.spk{border-color:rgba(34,197,94,.25);animation-duration:1.8s;}
+.borb-ring.spk:nth-child(2){animation-delay:.4s;}
+.borb-ring.spk:nth-child(3){animation-delay:.8s;}
+
+/* core */
+.big-orb{
+  position:absolute;inset:0;border-radius:50%;
+  background:var(--card);border:1px solid var(--edge2);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .4s var(--ease);overflow:hidden;
+  box-shadow:0 4px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.big-orb::before{content:'';position:absolute;top:12%;left:18%;width:28%;height:11%;background:rgba(255,255,255,.07);border-radius:50%;filter:blur(3px);}
+.big-orb:hover{transform:scale(1.025);box-shadow:0 8px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);}
+.big-orb.rls{background:radial-gradient(circle at 38% 38%,rgba(244,63,94,.25),rgba(12,14,24,1) 72%);border-color:rgba(244,63,94,.32);animation:bigOrbBreath 1.5s ease-in-out infinite;box-shadow:0 0 50px rgba(244,63,94,.22),0 4px 28px rgba(0,0,0,.4);}
+.big-orb.thnk{background:radial-gradient(circle at 38% 38%,rgba(245,158,11,.22),rgba(12,14,24,1) 72%);border-color:rgba(245,158,11,.32);box-shadow:0 0 50px rgba(245,158,11,.18),0 4px 28px rgba(0,0,0,.4);}
+.big-orb.spk{background:radial-gradient(circle at 38% 38%,rgba(34,197,94,.22),rgba(12,14,24,1) 72%);border-color:rgba(34,197,94,.32);box-shadow:0 0 50px rgba(34,197,94,.18),0 4px 28px rgba(0,0,0,.4);}
+@keyframes bigOrbBreath{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
+
+/* bars inside big orb */
+.orb-bars{display:flex;align-items:center;gap:3px;height:48px;}
+.orb-b{width:3px;height:5px;border-radius:3px;background:rgba(45,212,191,.45);transition:height .07s,background .3s;}
+.big-orb.rls .orb-b{background:rgba(244,63,94,.65);}
+.big-orb.thnk .orb-b{background:rgba(245,158,11,.65);}
+.big-orb.spk .orb-b{background:rgba(34,197,94,.65);}
+.orb-glyph-big{font-size:2rem;position:absolute;transition:opacity .3s;}
+
+/* Status */
+.orb-status{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--t2);height:22px;transition:color .3s;}
+.orb-status.rls{color:var(--rose);}
+.orb-status.thnk{color:var(--amber);}
+.orb-status.spk{color:var(--green);}
+.orb-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.5s ease infinite;flex-shrink:0;}
+
+/* Response card */
+.vp-resp-card{
+  width:100%;background:var(--card);border:1px solid var(--edge);
+  border-radius:var(--r2);overflow:hidden;transition:border-color .3s;
+}
+.vp-resp-card.active{border-color:var(--edge2);}
+.vp-you-row{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.9rem 1.2rem;border-bottom:1px solid var(--edge);min-height:52px;
+  transition:background .3s;
+}
+.vp-you-row.live{background:rgba(244,63,94,.03);}
+.vp-you-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);flex-shrink:0;}
+.vp-you-text{font-size:.875rem;color:var(--t1);flex:1;line-height:1.5;}
+.vp-you-text.ph{color:var(--t3);font-style:italic;}
+.vp-you-text.live{color:rgba(244,63,94,.85);font-style:italic;}
+.vp-det-lang{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);color:var(--teal);font-size:.63rem;font-weight:700;padding:.15rem .5rem;border-radius:100px;flex-shrink:0;}
+.vp-ans-area{padding:1.2rem;min-height:145px;position:relative;}
+.vp-ans-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.vp-ans-label::after{content:'';flex:1;height:1px;background:var(--edge);}
+.vp-ans-text{font-size:.945rem;line-height:1.8;color:var(--t1);}
+.vp-ans-text.ph{color:var(--t3);font-size:.875rem;font-weight:300;}
+.vp-ans-text .wd{display:inline;opacity:0;animation:wdFade .28s ease forwards;}
+@keyframes wdFade{to{opacity:1;}}
+.vp-prog{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--teal2),var(--indigo));width:0%;transition:width .3s;border-radius:0 0 0 2px;}
+.vp-think-row{display:flex;gap:4px;align-items:center;padding:.3rem 0;}
+.vp-td{width:5px;height:5px;border-radius:50%;background:var(--amber);animation:tdot 1.1s ease infinite;}
+.vp-td:nth-child(2){animation-delay:.18s;}.vp-td:nth-child(3){animation-delay:.36s;}
+
+/* Controls row */
+.vp-ctrl-row{width:100%;display:flex;gap:.65rem;align-items:center;}
+.vp-mic-btn{
+  flex:1;height:50px;background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  border:none;border-radius:var(--r2);color:#fff;font-family:inherit;
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.55rem;
+  transition:all .25s var(--ease);box-shadow:0 2px 14px rgba(13,148,136,.28);
+  position:relative;overflow:hidden;
+}
+.vp-mic-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:.18s;}
+.vp-mic-btn:hover::after{background:rgba(255,255,255,.07);}
+.vp-mic-btn:hover{transform:translateY(-1px);box-shadow:0 5px 20px rgba(13,148,136,.38);}
+.vp-mic-btn:active{transform:scale(.98);}
+.vp-mic-btn.stop{background:linear-gradient(135deg,#ef4444,#be123c);box-shadow:0 2px 14px rgba(239,68,68,.28);}
+.vp-mic-btn.stop:hover{box-shadow:0 5px 20px rgba(239,68,68,.4);}
+.vp-icon-btn{
+  width:50px;height:50px;background:var(--card);border:1px solid var(--edge);
+  border-radius:var(--r2);color:var(--t2);font-size:.95rem;
+  cursor:pointer;display:grid;place-items:center;transition:all var(--dur);flex-shrink:0;
+}
+.vp-icon-btn:hover{border-color:var(--edge2);color:var(--t1);}
+
+/* Text input for voice page */
+.vp-text-row{width:100%;display:flex;gap:.55rem;}
+.vp-text-in{
+  flex:1;background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:.76rem 1.1rem;color:var(--t1);font-family:inherit;font-size:.875rem;outline:none;
+  transition:border-color var(--dur);
+}
+.vp-text-in::placeholder{color:var(--t3);}
+.vp-text-in:focus{border-color:var(--edge2);}
+.vp-send-btn{
+  width:46px;height:46px;background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  border:none;border-radius:var(--r2);color:#fff;cursor:pointer;
+  display:grid;place-items:center;align-self:center;transition:all .2s;
+  box-shadow:0 2px 10px rgba(13,148,136,.22);
+}
+.vp-send-btn:hover{transform:scale(1.06);}
+
+/* Quick questions for voice page */
+.vp-quick{width:100%;}
+.vp-qcats{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem;}
+.vp-qcat{background:var(--card);border:1px solid var(--edge);border-radius:100px;padding:.3rem .8rem;font-family:inherit;font-size:.75rem;font-weight:500;color:var(--t2);cursor:pointer;transition:all var(--dur);}
+.vp-qcat:hover,.vp-qcat.active{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.22);color:var(--teal);}
+.vp-qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.4rem;}
+.vp-qchip{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r);
+  padding:.55rem .85rem;font-family:inherit;font-size:.79rem;font-weight:500;color:var(--t2);
+  cursor:pointer;transition:all .18s var(--ease);text-align:left;
+  display:flex;align-items:center;gap:.45rem;
+}
+.vp-qchip:hover{border-color:var(--edge2);color:var(--t1);transform:translateY(-1px);}
+
+/* settings panel inside voice page */
+.vp-settings-row{width:100%;background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;}
+.vps-item{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--t2);}
+.vps-label{flex:0 0 auto;}
+.vp-history{width:100%;}
+.vph-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.vph-title{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);}
+.vph-clear{background:none;border:none;color:var(--t3);font-family:inherit;font-size:.72rem;cursor:pointer;transition:color var(--dur);}
+.vph-clear:hover{color:var(--rose);}
+.vph-list{display:flex;flex-direction:column;gap:.4rem;}
+.vph-item{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r);
+  padding:.85rem 1rem;cursor:pointer;transition:all var(--dur);position:relative;overflow:hidden;
+}
+.vph-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal2),var(--indigo));opacity:0;transition:opacity var(--dur);}
+.vph-item:hover{border-color:var(--edge2);}
+.vph-item:hover::before{opacity:1;}
+.vph-q{font-size:.75rem;color:var(--t3);margin-bottom:.28rem;font-style:italic;}
+.vph-a{font-size:.835rem;color:var(--t2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vph-meta{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap;}
+.vph-btn{background:none;border:1px solid var(--edge);border-radius:7px;padding:.2rem .55rem;font-family:inherit;font-size:.68rem;color:var(--t3);cursor:pointer;transition:all var(--dur);}
+.vph-btn:hover{border-color:var(--edge2);color:var(--t1);}
+.vph-time{font-size:.64rem;color:var(--t3);margin-left:auto;}
+.vp-empty{text-align:center;padding:2rem 1rem;color:var(--t3);}
+.vp-empty .vpe-icon{font-size:2rem;opacity:.4;margin-bottom:.5rem;}
+.vp-empty p{font-size:.82rem;}
+
+.nav-actions{display:flex;align-items:center;gap:.5rem;}
+.lang-row{display:flex;background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:3px;gap:2px;}
+.lang-btn{
+  background:none;border:none;color:var(--t3);
+  font-size:.72rem;font-weight:700;padding:.28rem .65rem;
+  border-radius:7px;cursor:pointer;transition:all var(--dur);
+}
+.lang-btn:hover{color:var(--t2);}
+.lang-btn.active{background:linear-gradient(135deg,var(--teal2),var(--indigo));color:#fff;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;padding:.5rem;cursor:pointer;
+}
+.hamburger span{display:block;width:20px;height:2px;background:var(--t2);border-radius:2px;transition:all .3s;}
+
+/* ═══════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════ */
+.page{display:none;min-height:100vh;padding-top:64px;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.page.active{animation:pageIn .4s var(--ease);}
+
+/* ═══════════════════════════════════════
+   SECTION / LAYOUT HELPERS
+═══════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.section{padding:5rem 0;}
+.section-sm{padding:3rem 0;}
+.section-label{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);
+  padding:.3rem .85rem;border-radius:100px;margin-bottom:1rem;
+}
+.section-title{font-family:'Lora',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;}
+.section-sub{color:var(--t2);font-size:.95rem;font-weight:300;max-width:520px;}
+.text-center{text-align:center;}
+.text-center .section-sub{margin:0 auto;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+
+/* CARDS */
+.card{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:1.5rem;transition:all var(--dur) var(--ease);
+}
+.card:hover{border-color:var(--edge2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.25);}
+.card-icon{font-size:1.75rem;margin-bottom:.875rem;}
+.card-title{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+.card-desc{font-size:.845rem;color:var(--t2);line-height:1.65;}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .7rem;border-radius:100px;font-size:.7rem;font-weight:600;}
+.badge-teal{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);color:var(--teal);}
+.badge-pink{background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);color:var(--pink);}
+.badge-green{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green);}
+.badge-amber{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--amber);}
+
+/* INPUT */
+.input{
+  width:100%;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);
+  padding:.75rem 1rem;color:var(--t1);font-family:inherit;font-size:.875rem;
+  outline:none;transition:border-color var(--dur);
+}
+.input::placeholder{color:var(--t3);}
+.input:focus{border-color:var(--edge2);}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-bottom:.35rem;display:block;}
+.select{
+  width:100%;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);
+  padding:.75rem 1rem;color:var(--t1);font-family:inherit;font-size:.875rem;
+  outline:none;cursor:pointer;transition:border-color var(--dur);
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;
+}
+.select:focus{border-color:var(--edge2);}
+.select option{background:var(--card2);}
+.form-group{margin-bottom:1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--edge);margin:1.5rem 0;}
+
+/* ═══════════════════════════════════════
+   PAGE HEADERS
+═══════════════════════════════════════ */
+.page-hero{
+  background:linear-gradient(180deg,var(--bg2) 0%,transparent 100%);
+  padding:3.5rem 0 2.5rem;
+  border-bottom:1px solid var(--edge);
+  margin-bottom:2.5rem;
+}
+.page-hero-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.page-hero h1{font-family:'Lora',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:600;letter-spacing:-.02em;margin-bottom:.4rem;}
+.page-hero p{color:var(--t2);font-size:.9rem;}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast-zone{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column-reverse;gap:.4rem;pointer-events:none;}
+.toast{
+  background:var(--card2);border:1px solid var(--edge2);border-radius:var(--r);
+  padding:.6rem 1rem;font-size:.8rem;color:var(--t2);
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  transform:translateX(20px);opacity:0;transition:all .3s var(--ease);
+  pointer-events:all;max-width:260px;
+}
+.toast.show{transform:none;opacity:1;}
+.toast.ok{border-color:rgba(34,197,94,.3);}
+.toast.err{border-color:rgba(244,63,94,.3);}
+.toast.info{border-color:rgba(45,212,191,.3);}
+
+/* ═══════════════════════════════════════
+   ── 1. HOME PAGE ──
+═══════════════════════════════════════ */
+
+/* Hero */
+.hero-section{
+  min-height:calc(100vh - 64px);
+  display:flex;align-items:center;
+  padding:4rem 0 3rem;
+  position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.18);
+  padding:.3rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;
+  color:var(--teal);margin-bottom:1.5rem;
+}
+.hero-eyebrow span:first-child{font-size:.85rem;}
+.hero-title{
+  font-family:'Lora',serif;
+  font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:600;letter-spacing:-.03em;
+  line-height:1.1;margin-bottom:1.25rem;color:var(--t1);
+}
+.hero-title em{font-style:italic;color:var(--teal);}
+.hero-title .line2{color:var(--t2);}
+.hero-desc{color:var(--t2);font-size:1rem;font-weight:300;line-height:1.7;margin-bottom:2rem;max-width:480px;}
+.hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.hero-stats{display:flex;gap:2rem;}
+.stat-item .stat-num{font-size:1.5rem;font-weight:800;color:var(--t1);letter-spacing:-.02em;}
+.stat-item .stat-label{font-size:.75rem;color:var(--t3);margin-top:.1rem;}
+
+/* Hero visual */
+.hero-visual{position:relative;}
+.hero-card-stack{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;}
+.hero-card{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:1.4rem;cursor:pointer;transition:all .25s var(--ease);
+  position:relative;overflow:hidden;
+}
+.hero-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;background:linear-gradient(135deg,rgba(45,212,191,.05),transparent);}
+.hero-card:hover{border-color:rgba(45,212,191,.25);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3);}
+.hero-card:hover::before{opacity:1;}
+.hero-card.accent{border-color:rgba(236,72,153,.2);background:rgba(236,72,153,.04);}
+.hero-card.accent::before{background:linear-gradient(135deg,rgba(236,72,153,.06),transparent);}
+.hero-card.accent:hover{border-color:rgba(236,72,153,.35);}
+.hc-icon{font-size:1.6rem;margin-bottom:.6rem;}
+.hc-title{font-size:.9rem;font-weight:700;margin-bottom:.25rem;}
+.hc-desc{font-size:.76rem;color:var(--t2);line-height:1.5;}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.875rem;}
+.feat-card{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:1.5rem;cursor:pointer;transition:all .25s var(--ease);position:relative;overflow:hidden;
+}
+.feat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal2),var(--indigo));transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}
+.feat-card:hover{border-color:var(--edge2);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.feat-card:hover::after{transform:scaleX(1);}
+.feat-card.career::after{background:linear-gradient(90deg,var(--pink),var(--violet));}
+
+/* CTA Banner */
+.cta-banner{
+  background:linear-gradient(135deg,rgba(13,148,136,.18),rgba(129,140,248,.18));
+  border:1px solid rgba(45,212,191,.15);border-radius:var(--r3);
+  padding:3.5rem 3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;
+}
+.cta-banner h2{font-family:'Lora',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:600;margin-bottom:.5rem;}
+.cta-banner p{color:var(--t2);font-size:.9rem;max-width:480px;}
+
+/* ═══════════════════════════════════════
+   ── 2. AI ASSISTANT ──
+═══════════════════════════════════════ */
+.ai-page-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;}
+.ai-layout{display:grid;grid-template-columns:260px 1fr;gap:1.25rem;align-items:start;}
+
+/* Sidebar */
+.ai-sidebar{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:1.25rem;position:sticky;top:80px;
+}
+.sidebar-title{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.75rem;}
+.chip-list{display:flex;flex-direction:column;gap:.35rem;}
+.ai-chip{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--bg3);border:1px solid var(--edge);border-radius:10px;
+  padding:.55rem .85rem;font-size:.8rem;font-weight:500;color:var(--t2);
+  cursor:pointer;text-align:left;transition:all var(--dur);
+}
+.ai-chip:hover{background:var(--card2);border-color:var(--edge2);color:var(--t1);}
+.ai-chip.career{border-color:rgba(236,72,153,.2);color:var(--pink);}
+.ai-chip.career:hover{background:rgba(236,72,153,.08);border-color:rgba(236,72,153,.35);}
+
+/* Chat box */
+.chat-box{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  display:flex;flex-direction:column;height:620px;
+}
+.chat-head{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;border-bottom:1px solid var(--edge);}
+.chat-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;font-size:.95rem;flex-shrink:0;}
+.chat-name{font-weight:700;font-size:.9rem;}
+.chat-status{font-size:.72rem;color:var(--green);display:flex;align-items:center;gap:.3rem;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.chat-messages{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.875rem;}
+.msg-row{display:flex;gap:.55rem;align-items:flex-start;}
+.msg-row.user{flex-direction:row-reverse;}
+.msg-av-ai{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0;}
+.msg-av-user{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--edge);display:grid;place-items:center;font-size:.9rem;flex-shrink:0;}
+.msg-bubble{
+  max-width:72%;background:var(--bg3);border:1px solid var(--edge);
+  border-radius:14px;padding:.65rem .9rem;
+}
+.msg-row.user .msg-bubble{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.18);}
+.msg-text{font-size:.855rem;color:var(--t1);line-height:1.68;}
+.msg-meta{display:flex;align-items:center;gap:.4rem;margin-top:.3rem;}
+.msg-time{font-size:.63rem;color:var(--t3);}
+.msg-speak{background:none;border:none;color:var(--t3);font-size:.68rem;font-family:inherit;cursor:pointer;padding:.1rem .35rem;border-radius:5px;transition:all var(--dur);}
+.msg-speak:hover{color:var(--teal);background:rgba(45,212,191,.08);}
+.type-dots{display:flex;gap:3px;padding:.25rem 0;}
+.type-d{width:5px;height:5px;border-radius:50%;background:var(--t3);animation:tdot 1.1s ease infinite;}
+.type-d:nth-child(2){animation-delay:.18s;}.type-d:nth-child(3){animation-delay:.36s;}
+@keyframes tdot{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+.chat-input-row{display:flex;gap:.5rem;padding:.9rem 1rem;border-top:1px solid var(--edge);align-items:center;}
+.chat-in{
+  flex:1;background:var(--bg3);border:1px solid var(--edge);border-radius:var(--r);
+  padding:.65rem .9rem;color:var(--t1);font-family:inherit;font-size:.855rem;outline:none;
+  transition:border-color var(--dur);
+}
+.chat-in::placeholder{color:var(--t3);}
+.chat-in:focus{border-color:var(--edge2);}
+.chat-voice-btn{width:36px;height:36px;background:var(--bg3);border:1px solid var(--edge);border-radius:10px;font-size:.95rem;cursor:pointer;display:grid;place-items:center;transition:all var(--dur);flex-shrink:0;}
+.chat-voice-btn:hover,.chat-voice-btn.on{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.3);}
+.chat-send{width:36px;height:36px;background:linear-gradient(135deg,var(--teal2),var(--indigo));border:none;border-radius:10px;color:#fff;font-size:.9rem;cursor:pointer;display:grid;place-items:center;transition:all .2s;flex-shrink:0;}
+.chat-send:hover{transform:scale(1.05);}
+
+/* ═══════════════════════════════════════
+   ── 3. CAREER GUIDANCE ──
+═══════════════════════════════════════ */
+.career-page-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem;}
+.career-hero-band{
+  background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(168,85,247,.1));
+  border:1px solid rgba(236,72,153,.15);border-radius:var(--r3);
+  padding:2rem 2.25rem;margin-bottom:1.75rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.chb-left h2{font-family:'Lora',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin-bottom:.35rem;}
+.chb-left h2 em{font-style:italic;color:var(--pink);}
+.chb-left p{color:var(--t2);font-size:.875rem;font-weight:300;}
+.career-layout{display:grid;grid-template-columns:210px 1fr;gap:1.25rem;}
+.career-topics{display:flex;flex-direction:column;gap:.3rem;}
+.topic-btn{
+  display:flex;align-items:center;gap:.55rem;width:100%;
+  background:none;border:1px solid transparent;border-radius:var(--r);
+  padding:.55rem .85rem;font-family:inherit;font-size:.8rem;font-weight:500;
+  color:var(--t2);cursor:pointer;text-align:left;transition:all var(--dur);
+}
+.topic-btn:hover{background:var(--card);border-color:var(--edge);color:var(--t1);}
+.topic-btn.active{background:var(--card);border-color:var(--edge2);color:var(--t1);}
+.topic-icon{font-size:.95rem;flex-shrink:0;}
+.career-chat-box{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  display:flex;flex-direction:column;height:500px;
+}
+.career-chat-box .chat-head{background:rgba(236,72,153,.04);border-color:rgba(236,72,153,.15);}
+.career-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:1rem;flex-shrink:0;}
+.career-send{background:linear-gradient(135deg,var(--pink),var(--violet));border:none;width:36px;height:36px;border-radius:10px;color:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s;flex-shrink:0;}
+.career-send:hover{transform:scale(1.05);}
+.career-quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-top:1.25rem;}
+.cqc{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.1rem;cursor:pointer;transition:all .2s var(--ease);}
+.cqc:hover{border-color:rgba(236,72,153,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.cqc-icon{font-size:1.4rem;margin-bottom:.5rem;}
+.cqc-title{font-size:.82rem;font-weight:700;margin-bottom:.2rem;}
+.cqc-desc{font-size:.74rem;color:var(--t2);line-height:1.5;}
+
+/* Skills tags */
+.skills-block{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.25rem;margin-top:1.25rem;}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;}
+.skill-tag{
+  background:var(--bg3);border:1px solid var(--edge);border-radius:100px;
+  padding:.3rem .85rem;font-size:.76rem;font-weight:500;color:var(--t2);
+  cursor:pointer;transition:all var(--dur);
+}
+.skill-tag:hover{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.25);color:var(--teal);}
+
+/* Roadmap */
+.roadmap{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.25rem;margin-top:1.25rem;}
+.roadmap-list{display:flex;flex-direction:column;gap:.65rem;margin-top:.875rem;}
+.roadmap-step{display:flex;align-items:flex-start;gap:.875rem;padding:.75rem 1rem;background:var(--bg3);border-radius:var(--r);border:1px solid var(--edge);transition:all var(--dur);}
+.roadmap-step:hover{border-color:var(--edge2);}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#fff;flex-shrink:0;}
+.step-title{font-size:.855rem;font-weight:600;margin-bottom:.2rem;}
+.step-desc{font-size:.78rem;color:var(--t2);}
+
+/* ═══════════════════════════════════════
+   ── 4. COMMUNITY ──
+═══════════════════════════════════════ */
+.comm-page-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;}
+.post-composer{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.25rem;margin-bottom:1.5rem;}
+.post-composer-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;}
+.user-av-lg{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--indigo));display:grid;place-items:center;font-size:1rem;font-weight:700;color:#fff;flex-shrink:0;}
+.post-input{flex:1;background:var(--bg3);border:1px solid var(--edge);border-radius:100px;padding:.65rem 1.1rem;color:var(--t1);font-family:inherit;font-size:.875rem;outline:none;transition:border-color var(--dur);}
+.post-input::placeholder{color:var(--t3);}
+.post-input:focus{border-color:var(--edge2);}
+.post-actions{display:flex;align-items:center;gap:.5rem;justify-content:flex-end;}
+.post-feed{display:flex;flex-direction:column;gap:.875rem;}
+.post-card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.25rem;transition:border-color var(--dur);}
+.post-card:hover{border-color:var(--edge2);}
+.post-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem;}
+.post-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;flex-shrink:0;}
+.post-author{font-size:.855rem;font-weight:600;}
+.post-meta{font-size:.72rem;color:var(--t3);margin-top:.1rem;}
+.post-tag{margin-left:auto;font-size:.67rem;font-weight:600;padding:.18rem .6rem;border-radius:100px;}
+.post-body{font-size:.875rem;color:var(--t2);line-height:1.7;margin-bottom:.875rem;}
+.post-footer{display:flex;gap:.875rem;}
+.post-btn{background:none;border:none;color:var(--t3);font-family:inherit;font-size:.8rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;transition:color var(--dur);}
+.post-btn:hover{color:var(--teal);}
+.comm-sidebar{display:flex;flex-direction:column;gap:1rem;}
+.comm-layout{display:grid;grid-template-columns:1fr 300px;gap:1.25rem;}
+
+/* ═══════════════════════════════════════
+   ── 5. KNOWLEDGE HUB ──
+═══════════════════════════════════════ */
+.know-page-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;}
+.know-search-row{display:flex;gap:.75rem;margin-bottom:2rem;}
+.know-search{flex:1;position:relative;}
+.know-search .input{padding-left:2.8rem;}
+.know-search-icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--t3);font-size:1rem;}
+.know-cats{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.kcat-btn{background:var(--card);border:1px solid var(--edge);border-radius:100px;padding:.35rem .9rem;font-family:inherit;font-size:.78rem;font-weight:500;color:var(--t2);cursor:pointer;transition:all var(--dur);}
+.kcat-btn:hover,.kcat-btn.active{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.25);color:var(--teal);}
+.know-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.know-card{
+  background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);
+  padding:1.35rem;cursor:pointer;transition:all .25s var(--ease);position:relative;overflow:hidden;
+}
+.know-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 2px 2px 0;opacity:0;transition:opacity .25s;}
+.know-card:hover{border-color:var(--edge2);transform:translateY(-2px);}
+.know-card:hover::before{opacity:1;}
+.know-card.agri::before{background:linear-gradient(var(--green),var(--teal2));}
+.know-card.edu::before{background:linear-gradient(var(--blue),var(--indigo));}
+.know-card.health::before{background:linear-gradient(var(--rose),var(--pink));}
+.know-card.housing::before{background:linear-gradient(var(--amber),var(--orange));}
+.know-card.skill::before{background:linear-gradient(var(--teal),var(--blue));}
+.know-card.women::before{background:linear-gradient(var(--pink),var(--violet));}
+.kc-icon{font-size:1.6rem;margin-bottom:.65rem;}
+.kc-title{font-size:.925rem;font-weight:700;margin-bottom:.3rem;}
+.kc-desc{font-size:.8rem;color:var(--t2);line-height:1.6;margin-bottom:.75rem;}
+.kc-tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.kc-tag{background:var(--bg3);border:1px solid var(--edge);border-radius:100px;padding:.18rem .6rem;font-size:.65rem;color:var(--t3);}
+
+/* ═══════════════════════════════════════
+   ── 6. OPPORTUNITIES ──
+═══════════════════════════════════════ */
+.opp-page-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;}
+.opp-finder{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.75rem;margin-bottom:2rem;}
+.opp-finder h3{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;margin-bottom:1.25rem;}
+.opp-result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.opp-card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.25rem;transition:all .2s var(--ease);}
+.opp-card:hover{border-color:var(--edge2);transform:translateY(-2px);}
+.opp-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;}
+.opp-icon{width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;}
+.opp-title{font-size:.9rem;font-weight:700;margin-bottom:.2rem;}
+.opp-org{font-size:.75rem;color:var(--t3);}
+.opp-desc{font-size:.8rem;color:var(--t2);line-height:1.6;margin-bottom:.875rem;}
+.opp-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.opp-deadline{font-size:.72rem;color:var(--t3);}
+
+/* Loading state */
+.loading-state{text-align:center;padding:3rem 1.5rem;color:var(--t2);}
+.spinner{width:32px;height:32px;border:2px solid var(--edge);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ═══════════════════════════════════════
+   ── 7. CONTACT ──
+═══════════════════════════════════════ */
+.contact-page-inner{max-width:1000px;margin:0 auto;padding:0 1.5rem 4rem;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+.helplines-card{background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(168,85,247,.08));border:1px solid rgba(244,63,94,.15);border-radius:var(--r2);padding:1.5rem;}
+.helpline-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;}
+.helpline-row{display:flex;align-items:center;justify-content:space-between;padding:.65rem .875rem;background:rgba(255,255,255,.04);border-radius:var(--r);}
+.hl-name{font-size:.82rem;font-weight:500;}
+.hl-num{font-family:monospace;font-size:.9rem;font-weight:700;color:var(--teal);}
+.contact-form-card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.5rem;}
+.contact-form-card h3{font-family:'Lora',serif;font-size:1.1rem;font-weight:600;margin-bottom:1.25rem;}
+.msg-textarea{width:100%;background:var(--bg3);border:1px solid var(--edge);border-radius:var(--r);padding:.75rem 1rem;color:var(--t1);font-family:inherit;font-size:.875rem;resize:vertical;min-height:110px;outline:none;transition:border-color var(--dur);}
+.msg-textarea::placeholder{color:var(--t3);}
+.msg-textarea:focus{border-color:var(--edge2);}
+.portals-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+.portal-card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r2);padding:1.1rem;text-align:center;transition:all .2s;}
+.portal-card:hover{border-color:var(--edge2);transform:translateY(-2px);}
+.portal-icon{font-size:1.75rem;margin-bottom:.5rem;}
+.portal-name{font-size:.825rem;font-weight:700;margin-bottom:.2rem;}
+.portal-desc{font-size:.75rem;color:var(--t2);}
+
+/* ═══════════════════════════════════════
+   FLOATING VOICE ASSISTANT
+═══════════════════════════════════════ */
+.voice-fab{
+  position:fixed;bottom:2rem;right:2rem;z-index:150;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal2),var(--indigo));
+  border:none;color:#fff;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 4px 20px rgba(13,148,136,.4);
+  display:grid;place-items:center;
+  transition:all .3s var(--ease);
+}
+.voice-fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(13,148,136,.55);}
+.voice-fab.on{background:linear-gradient(135deg,var(--rose),var(--pink));animation:fabPulse 1.5s ease infinite;box-shadow:0 4px 24px rgba(244,63,94,.5);}
+@keyframes fabPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.voice-fab-ring{
+  position:fixed;bottom:calc(2rem - 8px);right:calc(2rem - 8px);z-index:149;
+  width:72px;height:72px;border-radius:50%;
+  border:1px solid rgba(13,148,136,.3);pointer-events:none;
+  animation:ringOut 2.5s ease-out infinite;
+}
+@keyframes ringOut{0%{transform:scale(.9);opacity:.8;}100%{transform:scale(1.3);opacity:0;}}
+.voice-panel{
+  position:fixed;bottom:calc(2rem + 68px);right:2rem;z-index:151;
+  width:340px;background:var(--card);border:1px solid var(--edge2);
+  border-radius:var(--r2);padding:1.35rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  display:none;transform-origin:bottom right;
+}
+.voice-panel.open{display:block;animation:panelPop .25s var(--ease);}
+@keyframes panelPop{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.vp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.vp-title{font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:.4rem;}
+.vp-close{background:none;border:none;color:var(--t2);cursor:pointer;font-size:1.1rem;transition:color var(--dur);}
+.vp-close:hover{color:var(--t1);}
+.vp-status{font-size:.8rem;color:var(--t2);text-align:center;margin-bottom:.75rem;min-height:20px;}
+.vp-waves{display:flex;justify-content:center;align-items:center;gap:3px;height:36px;margin-bottom:.75rem;}
+.vp-bar{width:3px;background:linear-gradient(to top,var(--teal2),var(--teal));border-radius:2px;height:4px;transition:height .08s;}
+.vp-transcript{background:var(--bg3);border:1px solid var(--edge);border-radius:var(--r);padding:.75rem;font-size:.8rem;color:var(--t2);min-height:52px;font-style:italic;margin-bottom:.75rem;}
+.vp-response{background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.15);border-radius:var(--r);padding:.75rem;font-size:.8rem;color:var(--t1);min-height:52px;margin-bottom:.875rem;display:none;line-height:1.6;}
+.vp-response.show{display:block;}
+.vp-actions{display:flex;gap:.5rem;}
+.vp-listen{flex:1;height:40px;background:linear-gradient(135deg,var(--teal2),var(--indigo));border:none;border-radius:var(--r);color:#fff;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.vp-listen:hover{opacity:.9;}
+.vp-listen.on{background:linear-gradient(135deg,var(--rose),var(--pink));}
+.vp-replay{width:40px;height:40px;background:var(--bg3);border:1px solid var(--edge);border-radius:var(--r);cursor:pointer;font-size:.95rem;display:grid;place-items:center;transition:all var(--dur);}
+.vp-replay:hover{border-color:var(--edge2);}
+
+/* ═══════════════════════════════════════
+   TOGGLE
+═══════════════════════════════════════ */
+.tog{width:38px;height:20px;background:var(--bg3);border:1px solid var(--edge);border-radius:100px;position:relative;cursor:pointer;transition:all .25s;}
+.tog.on{background:var(--teal2);border-color:var(--teal2);}
+.tog-k{width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .25s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.tog.on .tog-k{transform:translateX(18px);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-grid,.ai-layout,.career-layout,.contact-layout,.comm-layout{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .career-quick-cards{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--bg2);padding:1rem;border-bottom:1px solid var(--edge);z-index:199;}
+  .hamburger{display:flex;}
+  .hero-stats{gap:1.25rem;}
+  .hero-ctas{gap:.5rem;}
+  .career-quick-cards{grid-template-columns:1fr;}
+  .cta-banner{flex-direction:column;text-align:center;}
+  .voice-panel{width:calc(100vw - 2rem);right:1rem;}
+  .career-layout{grid-template-columns:1fr;}
+  .career-topics{flex-direction:row;flex-wrap:wrap;}
+  .topic-btn{width:auto;}
+}
+
+/* ════════════════════════════════════════
+   FULL LOGIN PAGE
+════════════════════════════════════════ */
+.login-page-wrap {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Left panel – branding */
+.lp-left {
+  background: linear-gradient(145deg, #0c0e18 0%, #111422 40%, #161929 100%);
+  border-right: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.lp-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 30%, rgba(45,212,191,.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(129,140,248,.09) 0%, transparent 55%);
+  pointer-events: none;
+}
+.lp-brand { position: relative; z-index: 1; margin-bottom: 3.5rem; }
+.lp-brand-logo {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem;
+}
+.lp-brand-mark {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal2), var(--indigo));
+  display: grid; place-items: center; font-size: 1.4rem;
+  box-shadow: 0 0 24px rgba(13,148,136,.35);
+}
+.lp-brand-name { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 600; }
+.lp-brand-name b { color: var(--teal); font-weight: 600; }
+.lp-headline {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 600; letter-spacing: -.03em;
+  line-height: 1.12; margin-bottom: 1.1rem;
+}
+.lp-headline em { font-style: italic; color: var(--teal); }
+.lp-sub { color: var(--t2); font-size: .95rem; font-weight: 300; line-height: 1.7; max-width: 380px; margin-bottom: 2.5rem; }
+.lp-features { display: flex; flex-direction: column; gap: .875rem; }
+.lp-feat {
+  display: flex; align-items: center; gap: .875rem;
+  background: rgba(255,255,255,.035); border: 1px solid var(--edge);
+  border-radius: var(--r2); padding: .9rem 1.1rem;
+  transition: background var(--dur);
+}
+.lp-feat:hover { background: rgba(255,255,255,.055); }
+.lp-feat-ic {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 1.1rem;
+}
+.lp-feat-title { font-size: .875rem; font-weight: 600; margin-bottom: .1rem; }
+.lp-feat-desc  { font-size: .75rem; color: var(--t2); }
+.lp-testimonial {
+  margin-top: 2.5rem;
+  background: rgba(45,212,191,.06);
+  border: 1px solid rgba(45,212,191,.15);
+  border-radius: var(--r2); padding: 1.25rem 1.35rem;
+  position: relative; z-index: 1;
+}
+.lp-quote { font-size: .875rem; color: var(--t2); font-style: italic; line-height: 1.7; margin-bottom: .75rem; }
+.lp-quote-author { display: flex; align-items: center; gap: .6rem; }
+.lp-quote-av {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal2), var(--indigo));
+  display: grid; place-items: center; font-size: .85rem; flex-shrink: 0;
+}
+.lp-quote-name { font-size: .78rem; font-weight: 600; }
+.lp-quote-role { font-size: .7rem; color: var(--t3); }
+
+/* Right panel – form */
+.lp-right {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 3rem 3.5rem;
+  overflow-y: auto;
+}
+.lp-form-wrap { max-width: 420px; width: 100%; margin: 0 auto; }
+
+/* Tab switcher */
+.lp-tabs {
+  display: flex; background: var(--bg3); border: 1px solid var(--edge);
+  border-radius: var(--r2); padding: 4px; gap: 3px; margin-bottom: 2rem;
+}
+.lp-tab {
+  flex: 1; background: none; border: none;
+  color: var(--t3); font-family: inherit; font-size: .875rem; font-weight: 600;
+  padding: .55rem; border-radius: calc(var(--r2) - 2px); cursor: pointer; transition: all var(--dur);
+}
+.lp-tab:hover { color: var(--t2); }
+.lp-tab.active {
+  background: var(--card2); color: var(--t1);
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+.lp-form-title {
+  font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 600;
+  letter-spacing: -.02em; margin-bottom: .35rem;
+}
+.lp-form-sub { color: var(--t2); font-size: .875rem; margin-bottom: 2rem; font-weight: 300; }
+
+/* Input fields */
+.lp-field { margin-bottom: 1.1rem; position: relative; }
+.lp-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--t2); margin-bottom: .4rem; display: block;
+}
+.lp-input {
+  width: 100%; background: var(--bg3); border: 1.5px solid var(--edge);
+  border-radius: var(--r); padding: .82rem 1rem;
+  color: var(--t1); font-family: inherit; font-size: .9rem;
+  outline: none; transition: all var(--dur);
+}
+.lp-input::placeholder { color: var(--t3); }
+.lp-input:focus { border-color: rgba(45,212,191,.5); background: rgba(45,212,191,.03); }
+.lp-input.err-field { border-color: rgba(244,63,94,.5); }
+.lp-input-icon {
+  position: absolute; right: .9rem; top: 50%; transform: translateY(-50%);
+  color: var(--t3); font-size: .95rem; cursor: pointer; margin-top: 1.1rem;
+  transition: color var(--dur); user-select: none;
+}
+.lp-input-icon:hover { color: var(--t1); }
+
+/* Remember / forgot */
+.lp-row-between {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.lp-remember { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+.lp-check {
+  width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--edge2);
+  background: var(--bg3); display: grid; place-items: center;
+  transition: all var(--dur); flex-shrink: 0;
+}
+.lp-check.checked { background: var(--teal2); border-color: var(--teal2); }
+.lp-check.checked::after { content: '✓'; font-size: .65rem; color: #fff; font-weight: 700; }
+.lp-remember-txt { font-size: .8rem; color: var(--t2); }
+.lp-forgot { font-size: .8rem; color: var(--teal); background: none; border: none; cursor: pointer; font-family: inherit; transition: opacity var(--dur); }
+.lp-forgot:hover { opacity: .75; }
+
+/* Submit btn */
+.lp-submit {
+  width: 100%; height: 50px; border: none; border-radius: var(--r);
+  background: linear-gradient(135deg, var(--teal2), var(--indigo));
+  color: #fff; font-family: inherit; font-size: .95rem; font-weight: 700;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: all .25s var(--ease);
+  box-shadow: 0 3px 18px rgba(13,148,136,.32);
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.lp-submit::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0); transition: background .18s;
+}
+.lp-submit:hover::after { background: rgba(255,255,255,.08); }
+.lp-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(13,148,136,.42); }
+.lp-submit:active { transform: scale(.98); }
+.lp-submit.loading { opacity: .7; pointer-events: none; }
+.lp-submit-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+  border-radius: 50%; animation: spin .7s linear infinite;
+}
+
+/* Divider */
+.lp-divider {
+  text-align: center; color: var(--t3); font-size: .78rem;
+  margin: 1.35rem 0; position: relative;
+}
+.lp-divider::before, .lp-divider::after {
+  content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: var(--edge);
+}
+.lp-divider::before { left: 0; } .lp-divider::after { right: 0; }
+
+/* Social buttons */
+.lp-soc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-bottom: 1.5rem; }
+.lp-soc-btn {
+  height: 44px; background: var(--bg3); border: 1.5px solid var(--edge);
+  border-radius: var(--r); color: var(--t2); font-family: inherit;
+  font-size: .82rem; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  transition: all var(--dur);
+}
+.lp-soc-btn:hover { border-color: var(--edge2); color: var(--t1); background: var(--card); }
+
+/* Terms */
+.lp-terms { font-size: .73rem; color: var(--t3); text-align: center; line-height: 1.6; margin-top: 1rem; }
+.lp-terms a { color: var(--teal); background: none; border: none; cursor: pointer; font-family: inherit; text-decoration: none; }
+.lp-terms a:hover { text-decoration: underline; }
+
+/* Error message */
+.lp-err {
+  background: rgba(244,63,94,.1); border: 1px solid rgba(244,63,94,.25);
+  border-radius: var(--r); padding: .65rem .9rem;
+  font-size: .8rem; color: var(--rose); margin-bottom: 1rem;
+  display: none; align-items: center; gap: .4rem;
+}
+.lp-err.show { display: flex; }
+
+/* Strength bar */
+.lp-strength { display: flex; gap: 3px; margin-top: .4rem; }
+.lp-sbar { flex: 1; height: 3px; border-radius: 2px; background: var(--edge); transition: background .3s; }
+.lp-sbar.weak { background: var(--rose); }
+.lp-sbar.ok   { background: var(--amber); }
+.lp-sbar.good { background: var(--green); }
+
+/* ── Profile / Dashboard page ── */
+.profile-page-inner {
+  max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+  animation: rise .5s var(--ease) both;
+}
+.prof-header {
+  background: linear-gradient(135deg, rgba(13,148,136,.1), rgba(129,140,248,.1));
+  border: 1px solid var(--edge2); border-radius: var(--r3);
+  padding: 2rem 2.25rem; margin-bottom: 1.75rem;
+  display: flex; align-items: center; gap: 1.75rem;
+}
+.prof-av-lg {
+  width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal2), var(--indigo));
+  display: grid; place-items: center;
+  font-size: 2rem; font-weight: 800; color: #fff;
+  box-shadow: 0 0 0 4px rgba(13,148,136,.2);
+}
+.prof-info-name { font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: .2rem; }
+.prof-info-email { color: var(--t2); font-size: .875rem; margin-bottom: .75rem; }
+.prof-badges { display: flex; gap: .4rem; flex-wrap: wrap; }
+.prof-stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: .875rem; margin-bottom: 1.75rem; }
+.prof-stat-card {
+  background: var(--card); border: 1px solid var(--edge); border-radius: var(--r2);
+  padding: 1.1rem; text-align: center;
+}
+.prof-stat-num { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(135deg, var(--teal), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.prof-stat-lbl { font-size: .72rem; color: var(--t3); margin-top: .15rem; }
+.prof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.prof-card { background: var(--card); border: 1px solid var(--edge); border-radius: var(--r2); padding: 1.35rem; }
+.prof-card h3 { font-size: .85rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: .4rem; }
+.prof-pref-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .6rem 0; border-bottom: 1px solid var(--edge); font-size: .855rem;
+}
+.prof-pref-row:last-child { border: none; }
+.prof-hist-item {
+  padding: .65rem 0; border-bottom: 1px solid var(--edge);
+  font-size: .8rem; color: var(--t2); cursor: pointer; transition: color var(--dur);
+  display: flex; align-items: flex-start; gap: .5rem;
+}
+.prof-hist-item:hover { color: var(--t1); }
+.prof-hist-item:last-child { border: none; }
+.prof-no-hist { color: var(--t3); font-size: .8rem; text-align: center; padding: 1.5rem 0; }
+.prof-signout-btn {
+  width: 100%; height: 44px; background: rgba(244,63,94,.07);
+  border: 1px solid rgba(244,63,94,.2); border-radius: var(--r);
+  color: var(--rose); font-family: inherit; font-size: .875rem; font-weight: 700;
+  cursor: pointer; transition: all var(--dur); margin-top: 1.25rem;
+}
+.prof-signout-btn:hover { background: rgba(244,63,94,.14); }
+
+/* Responsive login page */
+@media (max-width: 820px) {
+  .login-page-wrap { grid-template-columns: 1fr; }
+  .lp-left { display: none; }
+  .lp-right { padding: 2rem 1.5rem; }
+}
+@media (max-width: 500px) {
+  .prof-stat-row { grid-template-columns: 1fr 1fr; }
+  .prof-grid { grid-template-columns: 1fr; }
+}
+.rise-1{animation-delay:.08s;}.rise-2{animation-delay:.16s;}.rise-3{animation-delay:.24s;}.rise-4{animation-delay:.32s;}.rise-5{animation-delay:.4s;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar z1">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="nav('home')">
+      <div class="nav-logo-mark">🤝</div>
+      <span class="nav-logo-name">Paur <b>-sahaay</b></span>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="nav('home')" id="nl-home" class="active">🏠 Home</a></li>
+      <li><a onclick="nav('ai')" id="nl-ai">🤖 AI Assistant</a></li>
+      <li><a onclick="nav('voice')" id="nl-voice" class="nav-voice">🎤 Voice AI</a></li>
+      <li><a onclick="nav('career')" id="nl-career" class="nav-career">🎯 Career</a></li>
+      <li><a onclick="nav('community')" id="nl-community">🤝 Community</a></li>
+      <li><a onclick="nav('knowledge')" id="nl-knowledge">📚 Knowledge</a></li>
+      <li><a onclick="nav('opportunities')" id="nl-opportunities">💼 Opportunities</a></li>
+      <li><a onclick="nav('contact')" id="nl-contact">📞 Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-row">
+        <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
+        <button class="lang-btn" onclick="setLang('hi',this)">हिं</button>
+        <button class="lang-btn" onclick="setLang('mr',this)">मर</button>
+      </div>
+      <button class="nav-user-btn" id="navUserBtn" onclick="navUserClick()">
+        <span class="nav-user-av" id="navUserAv">👤</span>
+        <span id="navUserLabel">Sign In</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+  PAGE 1 — HOME
+═══════════════════════════════════ -->
+<div class="page active z1" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow rise"><span>✨</span> AI-Powered Community Platform</div>
+          <h1 class="hero-title rise rise-1">
+            Empowering Communities<br>
+            with <em>Artificial Intelligence</em>
+          </h1>
+          <p class="hero-desc rise rise-2">Access government schemes, get career guidance, find opportunities, and get AI-powered answers in your language — 24/7, for free.</p>
+          <div class="hero-ctas rise rise-3">
+            <button class="btn btn-primary btn-lg" onclick="nav('ai')">💬 Talk to AI</button>
+            <button class="btn btn-career btn-lg" onclick="nav('career')">🎯 Career Guidance</button>
+            <button class="btn btn-ghost btn-lg" onclick="nav('opportunities')">🔍 Find Opportunities</button>
+          </div>
+          <div class="hero-stats rise rise-4">
+            <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">AI Available</div></div>
+            <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Schemes Listed</div></div>
+            <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+          </div>
+        </div>
+        <div class="hero-visual rise rise-2">
+          <div class="hero-card-stack">
+            <div class="hero-card accent" onclick="nav('career')">
+              <div class="hc-icon">🎯</div>
+              <div class="hc-title">Career Guidance</div>
+              <div class="hc-desc">Personalized roadmaps & AI counseling for your future</div>
+            </div>
+            <div class="hero-card" onclick="toggleVoicePanel()">
+              <div class="hc-icon">🎤</div>
+              <div class="hc-title">Voice Assistant</div>
+              <div class="hc-desc">Speak your question, get instant voice answers</div>
+            </div>
+            <div class="hero-card" onclick="nav('ai')">
+              <div class="hc-icon">🤖</div>
+              <div class="hc-title">AI Chat</div>
+              <div class="hc-desc">Smart answers in Hindi, Marathi & English</div>
+            </div>
+            <div class="hero-card" onclick="nav('opportunities')">
+              <div class="hc-icon">🏛️</div>
+              <div class="hc-title">Govt Schemes</div>
+              <div class="hc-desc">Find all benefits you are eligible for</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:2.5rem">
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-sub">From career planning to government schemes — all powered by AI in your language.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card career" onclick="nav('career')">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Career Guidance AI</div>
+          <div class="card-desc">Personalized career roadmaps, interview prep, resume tips, and voice-answered counseling from our AI career counselor.</div>
+        </div>
+        <div class="feat-card" onclick="nav('ai')">
+          <div class="card-icon">🤖</div>
+          <div class="card-title">AI Assistant</div>
+          <div class="card-desc">Ask any question about government schemes, rights, education, health, or anything else — get clear answers instantly.</div>
+        </div>
+        <div class="feat-card" onclick="nav('community')">
+          <div class="card-icon">🤝</div>
+          <div class="card-title">Community Forum</div>
+          <div class="card-desc">Connect with others, share experiences, ask questions, and get peer support from a trusted community.</div>
+        </div>
+        <div class="feat-card" onclick="nav('knowledge')">
+          <div class="card-icon">📚</div>
+          <div class="card-title">Knowledge Hub</div>
+          <div class="card-desc">Comprehensive guides on government schemes, legal rights, health services, and educational programs.</div>
+        </div>
+        <div class="feat-card" onclick="nav('opportunities')">
+          <div class="card-icon">💼</div>
+          <div class="card-title">Opportunities Finder</div>
+          <div class="card-desc">Browse verified jobs, scholarships, skill programs, and government benefits matched to your profile.</div>
+        </div>
+        <div class="feat-card" onclick="toggleVoicePanel()">
+          <div class="card-icon">🎤</div>
+          <div class="card-title">Voice Assistant</div>
+          <div class="card-desc">Speak in Hindi, Marathi, or English — our voice AI listens and answers aloud for everyone.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 class="display">Ready to get started?</h2>
+          <p>Join thousands using Sahayak AI to access opportunities, guidance, and community support.</p>
+        </div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;flex-shrink:0;">
+          <button class="btn btn-primary btn-lg" onclick="nav('ai')">Start Chatting</button>
+          <button class="btn btn-ghost btn-lg" onclick="nav('career')">Career Guide</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 2 — AI ASSISTANT
+═══════════════════════════════════ -->
+<div class="page z1" id="page-ai">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-teal" style="margin-bottom:.75rem">🤖 AI Powered</div>
+      <h1>AI Assistant</h1>
+      <p>Ask anything — government schemes, career, education, health, legal rights — in your language</p>
+    </div>
+  </div>
+  <div class="ai-page-inner">
+    <div class="ai-layout">
+      <!-- Sidebar -->
+      <div class="ai-sidebar">
+        <div class="sidebar-title">Quick Topics</div>
+        <div class="chip-list">
+          <button class="ai-chip" onclick="quickAI('What government schemes am I eligible for?')">🏛️ Govt Schemes</button>
+          <button class="ai-chip" onclick="quickAI('How to find jobs near me')">💼 Find Jobs</button>
+          <button class="ai-chip" onclick="quickAI('Scholarships for students in India')">🎓 Scholarships</button>
+          <button class="ai-chip" onclick="quickAI('Best free online courses in India')">📚 Free Courses</button>
+          <button class="ai-chip" onclick="quickAI('My legal rights as an Indian citizen')">⚖️ Legal Rights</button>
+          <button class="ai-chip" onclick="quickAI('Health services available under Ayushman Bharat')">🏥 Health Help</button>
+          <button class="ai-chip" onclick="quickAI('How to start a small business in India')">🏪 Start Business</button>
+          <button class="ai-chip" onclick="quickAI('PM Kisan Yojana — who is eligible and how to apply')">🌾 PM Kisan</button>
+          <button class="ai-chip" onclick="quickAI('Skill development programs for youth in India')">🛠️ Skill Programs</button>
+          <button class="ai-chip career" onclick="quickAI('Help me choose the right career path')">🎯 Career Help</button>
+          <button class="ai-chip career" onclick="quickAI('How to prepare for job interviews')">🎙️ Interview Prep</button>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+          <span style="font-size:.75rem;color:var(--t2)">Auto-speak</span>
+          <div class="tog on" id="aiAutoSpeak" onclick="toggleTog(this,'autoSpeak')"><div class="tog-k"></div></div>
+        </div>
+        <div style="font-size:.72rem;color:var(--t3)">Reads answers aloud automatically</div>
+      </div>
+
+      <!-- Chat -->
+      <div class="chat-box" id="aiChatBox">
+        <div class="chat-head">
+          <div class="chat-av">AI</div>
+          <div>
+            <div class="chat-name">Sahayak AI Assistant</div>
+            <div class="chat-status"><div class="live-dot"></div> Online — Ready to help</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="aiMessages">
+          <div class="msg-row">
+            <div class="msg-av-ai">AI</div>
+            <div class="msg-bubble">
+              <div class="msg-text">👋 Hello! I'm your <strong>Sahayak AI Assistant</strong>.<br><br>I can help you with:<br>✓ Government schemes &amp; benefits<br>✓ Career guidance &amp; job search<br>✓ Education &amp; scholarships<br>✓ Legal rights in simple language<br>✓ Health services &amp; more<br><br>Ask in <strong>Hindi, Marathi, or English</strong> — I understand all three!</div>
+              <div class="msg-meta"><span class="msg-time">Now</span><button class="msg-speak" onclick="speak(this.closest('.msg-bubble').querySelector('.msg-text').innerText)">🔊</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-in" id="aiInput" placeholder="Type your question in any language…" onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="chat-voice-btn" id="aiVoiceBtn" onclick="toggleVoiceInput('aiInput','aiVoiceBtn',sendAI)" title="Speak">🎤</button>
+          <button class="chat-send" onclick="sendAI()" title="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 3 — CAREER GUIDANCE
+═══════════════════════════════════ -->
+<div class="page z1" id="page-career">
+  <div class="page-hero" style="background:linear-gradient(180deg,rgba(236,72,153,.06) 0%,transparent 100%)">
+    <div class="page-hero-inner">
+      <div class="badge badge-pink" style="margin-bottom:.75rem">🎯 AI Career Counselor</div>
+      <h1>Career Guidance</h1>
+      <p>Personalized roadmaps, interview prep, skill advice — voice or text, in your language</p>
+    </div>
+  </div>
+  <div class="career-page-inner">
+
+    <!-- Banner -->
+    <div class="career-hero-band">
+      <div class="chb-left">
+        <h2>Your <em>Career</em> — Your Future</h2>
+        <p>Get AI-powered guidance on career paths, resume writing, government jobs, higher education, and more</p>
+      </div>
+      <div class="badge badge-pink">🎯 AI Counselor Online</div>
+    </div>
+
+    <div class="career-layout">
+      <!-- Topics sidebar -->
+      <div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.65rem;padding-left:.5rem;">Topics</div>
+        <div class="career-topics">
+          <button class="topic-btn active" onclick="setCareerTopic(this,'career_path')"><span class="topic-icon">🛤️</span>Career Path</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'resume')"><span class="topic-icon">📄</span>Resume Writing</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'interview')"><span class="topic-icon">🎙️</span>Interview Prep</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'skills')"><span class="topic-icon">🛠️</span>Skill Development</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'higher_ed')"><span class="topic-icon">🎓</span>Higher Education</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'business')"><span class="topic-icon">🏪</span>Start Business</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'govt_jobs')"><span class="topic-icon">🏛️</span>Govt Jobs</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'abroad')"><span class="topic-icon">✈️</span>Study/Work Abroad</button>
+          <button class="topic-btn" onclick="setCareerTopic(this,'salary')"><span class="topic-icon">💰</span>Salary Tips</button>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.65rem;padding-left:.5rem;">Quick Ask</div>
+        <div class="career-topics">
+          <button class="topic-btn" onclick="careerQ('What career should I choose after completing 12th science?')"><span class="topic-icon">🤔</span>After 12th?</button>
+          <button class="topic-btn" onclick="careerQ('Top government jobs in India for graduates with salary details')"><span class="topic-icon">📋</span>Govt Job List</button>
+          <button class="topic-btn" onclick="careerQ('Top high-paying skills to learn in 2025')"><span class="topic-icon">📈</span>Hot Skills</button>
+          <button class="topic-btn" onclick="careerQ('How to get a job or work visa abroad from India?')"><span class="topic-icon">🌍</span>Jobs Abroad</button>
+        </div>
+      </div>
+
+      <!-- Career Chat -->
+      <div>
+        <div class="career-chat-box">
+          <div class="chat-head">
+            <div class="career-av">🎯</div>
+            <div>
+              <div class="chat-name">Career Counselor AI</div>
+              <div class="chat-status"><div class="live-dot"></div>Online · Ready to guide you</div>
+            </div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--t2);">
+              Auto-speak
+              <div class="tog on" id="careerAutoSpeak" onclick="toggleTog(this,'autoSpeak')"><div class="tog-k"></div></div>
+            </div>
+          </div>
+          <div class="chat-messages" id="careerMessages">
+            <div class="msg-row">
+              <div class="career-av" style="width:32px;height:32px;font-size:.85rem;flex-shrink:0">🎯</div>
+              <div class="msg-bubble" style="border-color:rgba(236,72,153,.18);background:rgba(236,72,153,.04)">
+                <div class="msg-text">👋 Welcome to your <strong>Career Guidance Center!</strong><br><br>I can help you with:<br>🛤️ Choosing the right career path<br>📄 Writing a winning resume<br>🎙️ Cracking interviews<br>🏛️ Government job preparation<br>🎓 Higher education planning<br>🏪 Starting a business<br><br>Type or use <strong>🎤 voice</strong> to ask your career questions!</div>
+                <div class="msg-meta"><span class="msg-time">Now</span><button class="msg-speak" onclick="speak(this.closest('.msg-bubble').querySelector('.msg-text').innerText)">🔊</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-in" id="careerInput" placeholder="Ask your career question… (🎤 voice supported)" onkeydown="if(event.key==='Enter')sendCareer()">
+            <button class="chat-voice-btn" id="careerVoiceBtn" onclick="toggleVoiceInput('careerInput','careerVoiceBtn',sendCareer)">🎤</button>
+            <button class="career-send" onclick="sendCareer()">➤</button>
+          </div>
+        </div>
+
+        <!-- Quick cards -->
+        <div class="career-quick-cards">
+          <div class="cqc" onclick="careerQ('Give me a step by step career roadmap for engineering students in India')"><div class="cqc-icon">🗺️</div><div class="cqc-title">Career Roadmaps</div><div class="cqc-desc">Step-by-step guides for IT, Medical, Law, Arts</div></div>
+          <div class="cqc" onclick="careerQ('Top 10 interview tips to crack job interviews in India')"><div class="cqc-icon">🎙️</div><div class="cqc-title">Interview Tips</div><div class="cqc-desc">Prep for any interview with AI coaching</div></div>
+          <div class="cqc" onclick="careerQ('Best free online courses on SWAYAM and Coursera for career growth in India')"><div class="cqc-icon">📚</div><div class="cqc-title">Free Courses</div><div class="cqc-desc">SWAYAM, Coursera, and more platforms</div></div>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills-block">
+          <div style="font-size:.85rem;font-weight:700">🛠️ Click your interest for instant advice</div>
+          <div class="skills-wrap">
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Technology and Software Development')">💻 Technology</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Medicine and Healthcare')">🏥 Healthcare</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Law')">⚖️ Law</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Banking and Finance')">🏦 Finance</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Teaching')">📚 Teaching</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Agriculture and Farming')">🌾 Agriculture</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Design and Arts')">🎨 Design</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Civil Services UPSC')">🏛️ Civil Services</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Engineering')">⚙️ Engineering</span>
+            <span class="skill-tag" onclick="careerQ('Career advice for someone interested in Entrepreneurship and Startups')">🚀 Startup</span>
+          </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div class="roadmap">
+          <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">🛤️ General Career Roadmap</div>
+          <div style="font-size:.78rem;color:var(--t2);margin-bottom:.875rem">Follow these steps to build a successful career</div>
+          <div class="roadmap-list">
+            <div class="roadmap-step"><div class="step-num">1</div><div><div class="step-title">Self Assessment</div><div class="step-desc">Identify your interests, strengths, and values. Take a career aptitude test.</div></div></div>
+            <div class="roadmap-step"><div class="step-num">2</div><div><div class="step-title">Explore Career Options</div><div class="step-desc">Research job roles, salary ranges, and growth prospects in your field.</div></div></div>
+            <div class="roadmap-step"><div class="step-num">3</div><div><div class="step-title">Build Your Skills</div><div class="step-desc">Enroll in courses, certifications, or degree programs relevant to your goal.</div></div></div>
+            <div class="roadmap-step"><div class="step-num">4</div><div><div class="step-title">Gain Experience</div><div class="step-desc">Internships, projects, volunteering, and portfolio building.</div></div></div>
+            <div class="roadmap-step"><div class="step-num">5</div><div><div class="step-title">Apply &amp; Network</div><div class="step-desc">Create a strong resume, apply actively, and build professional connections.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 4 — COMMUNITY
+═══════════════════════════════════ -->
+<div class="page z1" id="page-community">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-green" style="margin-bottom:.75rem">🤝 Community</div>
+      <h1>Community Forum</h1>
+      <p>Share experiences, ask questions, and support each other</p>
+    </div>
+  </div>
+  <div class="comm-page-inner">
+    <div class="comm-layout">
+      <div>
+        <!-- Composer -->
+        <div class="post-composer">
+          <div class="post-composer-top">
+            <div class="user-av-lg">👤</div>
+            <input class="post-input" id="postInput" placeholder="Share something with the community…">
+          </div>
+          <div class="post-actions">
+            <button class="btn btn-ghost btn-sm">📷 Photo</button>
+            <button class="btn btn-ghost btn-sm">🔗 Link</button>
+            <button class="btn btn-primary btn-sm" onclick="submitPost()">Post</button>
+          </div>
+        </div>
+        <!-- Feed -->
+        <div class="post-feed" id="postFeed"></div>
+      </div>
+      <!-- Sidebar -->
+      <div class="comm-sidebar">
+        <div class="card">
+          <div class="card-title">📣 Trending Topics</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem">
+            <div style="font-size:.82rem;color:var(--t2);cursor:pointer;padding:.4rem 0;border-bottom:1px solid var(--edge)" onclick="postInput.value='#PMKisan';"># PMKisan Scheme</div>
+            <div style="font-size:.82rem;color:var(--t2);cursor:pointer;padding:.4rem 0;border-bottom:1px solid var(--edge)" onclick="postInput.value='#CareerTips';"># Career Tips</div>
+            <div style="font-size:.82rem;color:var(--t2);cursor:pointer;padding:.4rem 0;border-bottom:1px solid var(--edge)" onclick="postInput.value='#JobSearch';"># Job Search</div>
+            <div style="font-size:.82rem;color:var(--t2);cursor:pointer;padding:.4rem 0" onclick="postInput.value='#ScholarshipAlert';"># Scholarship Alert</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 Ask AI for Help</div>
+          <div class="card-desc" style="margin-top:.4rem">Have a question about a post or topic? Ask our AI directly!</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:.875rem;width:100%" onclick="nav('ai')">Ask AI →</button>
+        </div>
+        <div class="card">
+          <div class="card-title">📊 Community Stats</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem">
+            <div style="text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--teal)" id="statPosts">0</div><div style="font-size:.72rem;color:var(--t3)">Posts</div></div>
+            <div style="text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--indigo)">1.2K</div><div style="font-size:.72rem;color:var(--t3)">Members</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 5 — KNOWLEDGE HUB
+═══════════════════════════════════ -->
+<div class="page z1" id="page-knowledge">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-teal" style="margin-bottom:.75rem">📚 Knowledge</div>
+      <h1>Knowledge Hub</h1>
+      <p>Simple guides to government schemes, legal rights, health, and more</p>
+    </div>
+  </div>
+  <div class="know-page-inner">
+    <div class="know-search-row">
+      <div class="know-search">
+        <span class="know-search-icon">🔍</span>
+        <input class="input" id="knowSearch" placeholder="Search schemes, services, or topics…" oninput="filterKnow(this.value)">
+      </div>
+      <button class="btn btn-primary" onclick="askAbout(document.getElementById('knowSearch').value)">Ask AI</button>
+    </div>
+    <div class="know-cats">
+      <button class="kcat-btn active" onclick="filterKnowCat('all',this)">All</button>
+      <button class="kcat-btn" onclick="filterKnowCat('agri',this)">🌾 Agriculture</button>
+      <button class="kcat-btn" onclick="filterKnowCat('edu',this)">🎓 Education</button>
+      <button class="kcat-btn" onclick="filterKnowCat('health',this)">🏥 Health</button>
+      <button class="kcat-btn" onclick="filterKnowCat('housing',this)">🏠 Housing</button>
+      <button class="kcat-btn" onclick="filterKnowCat('skill',this)">💼 Employment</button>
+      <button class="kcat-btn" onclick="filterKnowCat('women',this)">👩 Women</button>
+    </div>
+    <div class="know-grid" id="knowGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 6 — OPPORTUNITIES
+═══════════════════════════════════ -->
+<div class="page z1" id="page-opportunities">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-amber" style="margin-bottom:.75rem">💼 Opportunities</div>
+      <h1>Opportunities Finder</h1>
+      <p>Find jobs, scholarships, and programs matched to your profile — powered by AI</p>
+    </div>
+  </div>
+  <div class="opp-page-inner">
+    <div class="opp-finder">
+      <h3>🎯 Find Opportunities For You</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Your Category</label>
+          <select class="select" id="oppCat">
+            <option>Student (10th Pass)</option>
+            <option>Student (12th Pass)</option>
+            <option>Graduate / Degree Holder</option>
+            <option>Job Seeker</option>
+            <option>Farmer</option>
+            <option>Small Business Owner</option>
+            <option>Women / Self Help Group</option>
+            <option>Skilled Worker</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Looking For</label>
+          <select class="select" id="oppType">
+            <option>Jobs &amp; Employment</option>
+            <option>Scholarships</option>
+            <option>Skill Training</option>
+            <option>Government Schemes</option>
+            <option>Business Loans</option>
+            <option>Higher Education</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">State</label>
+          <select class="select" id="oppState">
+            <option>Maharashtra</option><option>Uttar Pradesh</option><option>Bihar</option>
+            <option>Rajasthan</option><option>Gujarat</option><option>Madhya Pradesh</option>
+            <option>Tamil Nadu</option><option>Karnataka</option><option>All India</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end">
+          <button class="btn btn-primary btn-full btn-lg" onclick="findOpportunities()">🔍 Find My Opportunities</button>
+        </div>
+      </div>
+    </div>
+    <div id="oppResults"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE 7 — CONTACT
+═══════════════════════════════════ -->
+<div class="page z1" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-teal" style="margin-bottom:.75rem">📞 Help & Support</div>
+      <h1>Contact & Help</h1>
+      <p>We are here for you — emergency helplines, send a message, or find a portal</p>
+    </div>
+  </div>
+  <div class="contact-page-inner">
+    <div class="contact-layout" style="margin-bottom:2rem">
+      <!-- Emergency helplines -->
+      <div class="helplines-card">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:.25rem">🆘 Emergency Helplines</div>
+        <div style="font-size:.85rem;color:var(--t2);margin-bottom:.75rem">Available 24/7 across India</div>
+        <div class="helpline-list">
+          <div class="helpline-row"><span class="hl-name">👮 Police</span><span class="hl-num">100</span></div>
+          <div class="helpline-row"><span class="hl-name">🚑 Ambulance</span><span class="hl-num">108</span></div>
+          <div class="helpline-row"><span class="hl-name">🔥 Fire</span><span class="hl-num">101</span></div>
+          <div class="helpline-row"><span class="hl-name">👩 Women Helpline</span><span class="hl-num">1091</span></div>
+          <div class="helpline-row"><span class="hl-name">👶 Child Helpline</span><span class="hl-num">1098</span></div>
+          <div class="helpline-row"><span class="hl-name">💻 Cyber Crime</span><span class="hl-num">1930</span></div>
+          <div class="helpline-row"><span class="hl-name">🌾 Kisan Helpline</span><span class="hl-num">1800-180-1551</span></div>
+          <div class="helpline-row"><span class="hl-name">😔 Mental Health</span><span class="hl-num">iCall: 9152987821</span></div>
+        </div>
+      </div>
+      <!-- Contact form -->
+      <div class="contact-form-card">
+        <h3>✉️ Send Us a Message</h3>
+        <div class="form-group"><label class="label">Your Name</label><input class="input" id="ctName" placeholder="Your full name"></div>
+        <div class="form-group"><label class="label">Email or Phone</label><input class="input" id="ctEmail" placeholder="your@email.com or 9876543210"></div>
+        <div class="form-group"><label class="label">Subject</label>
+          <select class="select" id="ctSubject">
+            <option>General Inquiry</option><option>Report a Problem</option>
+            <option>Career Guidance Help</option><option>Scheme Information</option>
+            <option>Technical Issue</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="label">Message</label><textarea class="msg-textarea" id="ctMsg" placeholder="Describe your query or feedback in detail…"></textarea></div>
+        <button class="btn btn-primary btn-full" onclick="submitContact()">Send Message</button>
+      </div>
+    </div>
+
+    <!-- Government Portals -->
+    <div style="margin-bottom:1.25rem">
+      <div class="section-label">Government Portals</div>
+      <div class="grid-4 portals-grid" style="margin-top:1rem">
+        <div class="portal-card" onclick="window.open('https://umang.gov.in','_blank')"><div class="portal-icon">📱</div><div class="portal-name">UMANG App</div><div class="portal-desc">All government services in one app</div></div>
+        <div class="portal-card" onclick="window.open('https://digilocker.gov.in','_blank')"><div class="portal-icon">🔒</div><div class="portal-name">DigiLocker</div><div class="portal-desc">Store and share digital documents</div></div>
+        <div class="portal-card" onclick="window.open('https://pmkisan.gov.in','_blank')"><div class="portal-icon">🌾</div><div class="portal-name">PM Kisan</div><div class="portal-desc">Register and check status</div></div>
+        <div class="portal-card" onclick="window.open('https://scholarships.gov.in','_blank')"><div class="portal-icon">🎓</div><div class="portal-name">Scholarships</div><div class="portal-desc">National Scholarship Portal</div></div>
+        <div class="portal-card" onclick="window.open('https://pmjay.gov.in','_blank')"><div class="portal-icon">🏥</div><div class="portal-name">Ayushman</div><div class="portal-desc">PM Jan Arogya Yojana</div></div>
+        <div class="portal-card" onclick="window.open('https://swayam.gov.in','_blank')"><div class="portal-icon">📚</div><div class="portal-name">SWAYAM</div><div class="portal-desc">Free online courses by GoI</div></div>
+        <div class="portal-card" onclick="window.open('https://pmindia.gov.in','_blank')"><div class="portal-icon">🏛️</div><div class="portal-name">PM India</div><div class="portal-desc">All PM schemes in one place</div></div>
+        <div class="portal-card" onclick="window.open('https://mahacareerportal.com','_blank')"><div class="portal-icon">🎯</div><div class="portal-name">Career Portal</div><div class="portal-desc">Maharashtra career guidance</div></div>
+      </div>
+    </div>
+
+    <!-- Language support -->
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap">
+      <div>
+        <div class="card-title">🌐 Language Support</div>
+        <div class="card-desc">Our AI speaks Hindi, Marathi, and English — expanding to Tamil, Telugu, and Bengali soon.</div>
+      </div>
+      <button class="btn btn-primary" onclick="nav('ai')">Start Chatting →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  FLOATING VOICE ASSISTANT
+═══════════════════════════════════ -->
+<div class="voice-fab-ring z1"></div>
+<button class="voice-fab z1" id="voiceFab" onclick="toggleVoicePanel()" title="Voice Assistant">🎤</button>
+<div class="voice-panel z1" id="voicePanel">
+  <div class="vp-head">
+    <div class="vp-title">🎤 Voice Assistant</div>
+    <button class="vp-close" onclick="closeVoice()">✕</button>
+  </div>
+  <div class="vp-status" id="vpStatus">Tap the button to speak your question</div>
+  <div class="vp-waves" id="vpWaves">
+    <div class="vp-bar" id="vb1"></div><div class="vp-bar" id="vb2"></div><div class="vp-bar" id="vb3"></div>
+    <div class="vp-bar" id="vb4"></div><div class="vp-bar" id="vb5"></div><div class="vp-bar" id="vb6"></div>
+    <div class="vp-bar" id="vb7"></div>
+  </div>
+  <div class="vp-transcript" id="vpTranscript">Your speech will appear here…</div>
+  <div class="vp-response" id="vpResponse"></div>
+  <div class="vp-actions">
+    <button class="vp-listen" id="vpListenBtn" onclick="toggleVoiceListen()">🎤 Start Listening</button>
+    <button class="vp-replay" onclick="replayVoice()" title="Replay">🔊</button>
+  </div>
+  <div style="margin-top:.75rem;text-align:center;font-size:.7rem;color:var(--t3)">EN · हिंदी · मराठी · Press Space</div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE — LOGIN / SIGN UP
+═══════════════════════════════════ -->
+<div class="page z1" id="page-login">
+  <div class="login-page-wrap">
+
+    <!-- LEFT: Branding -->
+    <div class="lp-left">
+      <div class="lp-brand">
+        <div class="lp-brand-logo">
+          <div class="lp-brand-mark">🤝</div>
+          <span class="lp-brand-name">Sahayak<b>AI</b></span>
+        </div>
+        <h1 class="lp-headline">Your <em>AI companion</em> for career &amp; community</h1>
+        <p class="lp-sub">Join thousands of people using Sahayak AI to access government schemes, career guidance, and community support — all in your language.</p>
+        <div class="lp-features">
+          <div class="lp-feat">
+            <div class="lp-feat-ic" style="background:rgba(45,212,191,.12);color:var(--teal)">🎤</div>
+            <div><div class="lp-feat-title">Voice AI Assistant</div><div class="lp-feat-desc">Ask anything — answers read aloud in Hindi, Marathi, English</div></div>
+          </div>
+          <div class="lp-feat">
+            <div class="lp-feat-ic" style="background:rgba(236,72,153,.12);color:var(--pink)">🎯</div>
+            <div><div class="lp-feat-title">Career Guidance</div><div class="lp-feat-desc">Personalized career roadmaps &amp; interview coaching</div></div>
+          </div>
+          <div class="lp-feat">
+            <div class="lp-feat-ic" style="background:rgba(96,165,250,.12);color:var(--blue)">🏛️</div>
+            <div><div class="lp-feat-title">Govt Schemes</div><div class="lp-feat-desc">Find PM Kisan, Ayushman, scholarships &amp; more</div></div>
+          </div>
+          <div class="lp-feat">
+            <div class="lp-feat-ic" style="background:rgba(34,197,94,.12);color:var(--green)">💼</div>
+            <div><div class="lp-feat-title">Opportunities Finder</div><div class="lp-feat-desc">Jobs, scholarships &amp; training programs matched to you</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-testimonial">
+        <div class="lp-quote">"Sahayak AI helped me find PM Kisan Yojana and the Career AI guided me to my first job. It explained everything in simple Hindi — I didn't need anyone's help!"</div>
+        <div class="lp-quote-author">
+          <div class="lp-quote-av">🌾</div>
+          <div>
+            <div class="lp-quote-name">Ramesh Kumar</div>
+            <div class="lp-quote-role">Farmer &amp; Job Seeker, Bihar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="lp-right">
+      <div class="lp-form-wrap">
+
+        <!-- Tab switcher -->
+        <div class="lp-tabs">
+          <button class="lp-tab active" id="lpTabLogin" onclick="lpSwitchTab('login')">Sign In</button>
+          <button class="lp-tab" id="lpTabSignup" onclick="lpSwitchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- Error box -->
+        <div class="lp-err" id="lpErr">⚠️ <span id="lpErrMsg">Something went wrong</span></div>
+
+        <!-- ── LOGIN FORM ── -->
+        <div id="lpLoginForm">
+          <div class="lp-form-title">Welcome back 👋</div>
+          <div class="lp-form-sub">Sign in to access your saved conversations &amp; preferences</div>
+
+          <div class="lp-field">
+            <label class="lp-label">Email Address</label>
+            <input class="lp-input" id="lpEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')document.getElementById('lpPass').focus()">
+          </div>
+          <div class="lp-field">
+            <label class="lp-label">Password</label>
+            <input class="lp-input" id="lpPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')lpDoLogin()">
+            <span class="lp-input-icon" onclick="lpTogglePass('lpPass',this)" title="Show/hide">👁</span>
+          </div>
+
+          <div class="lp-row-between">
+            <div class="lp-remember" onclick="lpToggleRemember()">
+              <div class="lp-check" id="lpRemCheck"></div>
+              <span class="lp-remember-txt">Remember me</span>
+            </div>
+            <button class="lp-forgot" onclick="lpForgot()">Forgot password?</button>
+          </div>
+
+          <button class="lp-submit" id="lpLoginBtn" onclick="lpDoLogin()">
+            <span>Sign In</span> <span>→</span>
+          </button>
+
+          <div class="lp-divider">or continue with</div>
+
+          <div class="lp-soc-grid">
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Google')">🌐 Google</button>
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Phone')">📱 Phone</button>
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Facebook')">📘 Facebook</button>
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Apple')">🍎 Apple</button>
+          </div>
+
+          <div class="lp-terms">
+            Don't have an account? <a onclick="lpSwitchTab('signup')">Create one free</a>
+          </div>
+        </div>
+
+        <!-- ── SIGNUP FORM ── -->
+        <div id="lpSignupForm" style="display:none">
+          <div class="lp-form-title">Create account ✨</div>
+          <div class="lp-form-sub">Free forever · No credit card needed</div>
+
+          <div class="lp-field">
+            <label class="lp-label">Full Name</label>
+            <input class="lp-input" id="lpSName" placeholder="Your full name" onkeydown="if(event.key==='Enter')document.getElementById('lpSEmail').focus()">
+          </div>
+          <div class="lp-field">
+            <label class="lp-label">Email Address</label>
+            <input class="lp-input" id="lpSEmail" type="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')document.getElementById('lpSPhone').focus()">
+          </div>
+          <div class="lp-field">
+            <label class="lp-label">Phone Number <span style="color:var(--t3);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+            <input class="lp-input" id="lpSPhone" type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="lp-field">
+            <label class="lp-label">Preferred Language</label>
+            <select class="lp-input" id="lpSLang" style="cursor:pointer">
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+            </select>
+          </div>
+          <div class="lp-field">
+            <label class="lp-label">Password</label>
+            <input class="lp-input" id="lpSPass" type="password" placeholder="Create a strong password" oninput="lpCheckStrength(this.value)" onkeydown="if(event.key==='Enter')lpDoSignup()">
+            <span class="lp-input-icon" onclick="lpTogglePass('lpSPass',this)">👁</span>
+            <div class="lp-strength" id="lpStrength">
+              <div class="lp-sbar" id="sb1"></div><div class="lp-sbar" id="sb2"></div>
+              <div class="lp-sbar" id="sb3"></div><div class="lp-sbar" id="sb4"></div>
+            </div>
+          </div>
+
+          <button class="lp-submit" id="lpSignupBtn" onclick="lpDoSignup()">
+            <span>Create Free Account</span> <span>→</span>
+          </button>
+
+          <div class="lp-divider">or sign up with</div>
+          <div class="lp-soc-grid">
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Google')">🌐 Google</button>
+            <button class="lp-soc-btn" onclick="lpSocialAuth('Phone')">📱 Phone</button>
+          </div>
+
+          <div class="lp-terms">
+            By signing up you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.<br>
+            Already have an account? <a onclick="lpSwitchTab('login')">Sign in</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE — PROFILE / DASHBOARD
+═══════════════════════════════════ -->
+<div class="page z1" id="page-profile">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="badge badge-teal" style="margin-bottom:.75rem">👤 My Profile</div>
+      <h1 id="profPageTitle">My Dashboard</h1>
+      <p id="profPageSub">Manage your account, preferences, and view your history</p>
+    </div>
+  </div>
+  <div class="profile-page-inner">
+
+    <!-- Header card -->
+    <div class="prof-header">
+      <div class="prof-av-lg" id="profAvLg">👤</div>
+      <div style="flex:1">
+        <div class="prof-info-name" id="profInfoName">—</div>
+        <div class="prof-info-email" id="profInfoEmail">—</div>
+        <div class="prof-badges">
+          <span class="badge badge-teal">✓ Active Member</span>
+          <span class="badge badge-green" id="profLangBadge">EN</span>
+          <span class="badge badge-amber" id="profSinceBadge">Member</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;flex-shrink:0">
+        <button class="btn btn-ghost btn-sm" onclick="editProfile()">✏️ Edit Profile</button>
+        <button class="prof-signout-btn" style="height:36px;margin:0;font-size:.8rem" onclick="lpDoSignout()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="prof-stat-row">
+      <div class="prof-stat-card"><div class="prof-stat-num" id="profStatQ">0</div><div class="prof-stat-lbl">Questions Asked</div></div>
+      <div class="prof-stat-card"><div class="prof-stat-num" id="profStatV">0</div><div class="prof-stat-lbl">Voice Sessions</div></div>
+      <div class="prof-stat-card"><div class="prof-stat-num" id="profStatC">0</div><div class="prof-stat-lbl">Career Chats</div></div>
+      <div class="prof-stat-card"><div class="prof-stat-num" id="profStatD">0</div><div class="prof-stat-lbl">Days Active</div></div>
+    </div>
+
+    <!-- Profile grid -->
+    <div class="prof-grid">
+
+      <!-- Preferences -->
+      <div class="prof-card">
+        <h3>⚙️ Preferences</h3>
+        <div class="prof-pref-row">
+          <span>Auto-speak answers</span>
+          <div class="tog on" id="profTogAS" onclick="toggleTog(this,'autoSpeak')"><div class="tog-k"></div></div>
+        </div>
+        <div class="prof-pref-row">
+          <span>Language</span>
+          <select style="background:var(--bg3);border:1px solid var(--edge);border-radius:8px;padding:.3rem .65rem;color:var(--t1);font-family:inherit;font-size:.8rem;outline:none;cursor:pointer" id="profLangSel" onchange="setLang(this.value);document.getElementById('profLangBadge').textContent=this.value.toUpperCase()">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <div class="prof-pref-row">
+          <span>Word-by-word reveal</span>
+          <div class="tog on" id="profTogWR" onclick="toggleTog(this,'wordReveal')"><div class="tog-k"></div></div>
+        </div>
+        <div class="prof-pref-row">
+          <span>Notifications</span>
+          <div class="tog" id="profTogNotif" onclick="this.classList.toggle('on');this.querySelector('.tog-k').style.transform=this.classList.contains('on')?'translateX(18px)':''"><div class="tog-k"></div></div>
+        </div>
+      </div>
+
+      <!-- Recent history -->
+      <div class="prof-card">
+        <h3>🕐 Recent Conversations</h3>
+        <div id="profHistList">
+          <div class="prof-no-hist">No conversations yet. Start chatting!</div>
+        </div>
+        <div style="margin-top:.875rem;display:flex;gap:.5rem">
+          <button class="btn btn-ghost btn-sm" onclick="nav('ai')">AI Chat →</button>
+          <button class="btn btn-ghost btn-sm" onclick="nav('voice')">Voice AI →</button>
+        </div>
+      </div>
+
+      <!-- Account info -->
+      <div class="prof-card">
+        <h3>👤 Account Info</h3>
+        <div class="prof-pref-row"><span>Name</span><span style="color:var(--t2);font-size:.82rem" id="profCardName">—</span></div>
+        <div class="prof-pref-row"><span>Email</span><span style="color:var(--t2);font-size:.82rem" id="profCardEmail">—</span></div>
+        <div class="prof-pref-row"><span>Member since</span><span style="color:var(--t2);font-size:.82rem" id="profCardSince">—</span></div>
+        <div class="prof-pref-row"><span>Account type</span><span class="badge badge-teal" style="font-size:.65rem">Free Plan</span></div>
+        <button class="btn btn-primary btn-sm" style="margin-top:.875rem;width:100%">⭐ Upgrade to Pro</button>
+      </div>
+
+      <!-- Quick links -->
+      <div class="prof-card">
+        <h3>🔗 Quick Access</h3>
+        <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.25rem">
+          <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:.5rem" onclick="nav('ai')">🤖 AI Assistant</button>
+          <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:.5rem" onclick="nav('voice')">🎤 Voice AI</button>
+          <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:.5rem" onclick="nav('career')">🎯 Career Guidance</button>
+          <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:.5rem" onclick="nav('opportunities')">💼 Find Opportunities</button>
+          <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:.5rem" onclick="nav('knowledge')">📚 Knowledge Hub</button>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="prof-signout-btn" onclick="lpDoSignout()">🚪 Sign Out of Sahayak AI</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  LOGIN MODAL (kept for inline trigger)
+═══════════════════════════════════ -->
+<div class="auth-overlay" id="authOverlay" onclick="authOverlayClick(event)">
+  <div class="auth-modal" id="authModal">
+    <div class="auth-modal-head">
+      <div class="auth-logo">
+        <div class="auth-logo-mark">🤝</div>
+        <span class="auth-logo-name">Sahayak<b style="color:var(--teal)">AI</b></span>
+      </div>
+      <button class="auth-close" onclick="closeLogin()">✕</button>
+    </div>
+
+    <!-- Auth form panel -->
+    <div id="authFormPanel">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="authTabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+      <div id="authLoginSection">
+        <div class="auth-title">Welcome back 👋</div>
+        <div class="auth-sub">Sign in to save your conversations and preferences</div>
+        <div class="auth-form-group"><label class="auth-label">Email</label><input class="auth-input" id="loginEmail" type="email" placeholder="you@example.com"></div>
+        <div class="auth-form-group"><label class="auth-label">Password</label><input class="auth-input" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="auth-btn-main" onclick="doLogin()">Sign In →</button>
+        <div class="auth-divider">or continue with</div>
+        <button class="auth-soc-btn" onclick="socialAuth('Google')">🌐 Google</button>
+        <button class="auth-soc-btn" onclick="socialAuth('Phone')">📱 Phone Number</button>
+      </div>
+      <div id="authSignupSection" style="display:none">
+        <div class="auth-title">Create account ✨</div>
+        <div class="auth-sub">Join thousands using Sahayak AI for free</div>
+        <div class="auth-form-group"><label class="auth-label">Full Name</label><input class="auth-input" id="signupName" placeholder="Your full name"></div>
+        <div class="auth-form-group"><label class="auth-label">Email</label><input class="auth-input" id="signupEmail" type="email" placeholder="you@example.com"></div>
+        <div class="auth-form-group"><label class="auth-label">Password</label><input class="auth-input" id="signupPass" type="password" placeholder="Create a password" onkeydown="if(event.key==='Enter')doSignup()"></div>
+        <div class="auth-form-group"><label class="auth-label">Language</label>
+          <select class="auth-input" id="signupLang" style="appearance:auto;cursor:pointer">
+            <option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option>
+          </select>
+        </div>
+        <button class="auth-btn-main" onclick="doSignup()">Create Account →</button>
+        <div class="auth-divider">or</div>
+        <button class="auth-soc-btn" onclick="socialAuth('Google')">🌐 Continue with Google</button>
+      </div>
+    </div>
+
+    <!-- Profile panel (shown when logged in) -->
+    <div id="profilePanel" style="display:none">
+      <div class="profile-view">
+        <div class="profile-big-av" id="profileBigAv">👤</div>
+        <div class="profile-name-lg" id="profileNameLg">—</div>
+        <div class="profile-email-lg" id="profileEmailLg">—</div>
+        <div class="profile-stats-row">
+          <div class="ps-card"><div class="ps-n" id="psQ">0</div><div class="ps-l">Questions</div></div>
+          <div class="ps-card"><div class="ps-n" id="psSes">1</div><div class="ps-l">Sessions</div></div>
+          <div class="ps-card"><div class="ps-n" id="psLang">EN</div><div class="ps-l">Language</div></div>
+        </div>
+        <div class="profile-rows">
+          <div class="pr-row"><span>Auto-speak answers</span><div class="tog on" id="profileTogAS" onclick="toggleTog(this,'autoSpeak')"><div class="tog-k"></div></div></div>
+          <div class="pr-row"><span>Language</span>
+            <select style="background:var(--bg3);border:1px solid var(--edge);border-radius:8px;padding:.3rem .6rem;color:var(--t1);font-family:inherit;font-size:.8rem;outline:none;cursor:pointer" onchange="setLangFromProfile(this.value)">
+              <option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option>
+            </select>
+          </div>
+          <div class="pr-row"><span>Member since</span><span style="color:var(--t3);font-size:.78rem" id="profileSince">—</span></div>
+        </div>
+        <button class="btn-signout" onclick="doSignout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  PAGE — VOICE AI ASSISTANT
+═══════════════════════════════════ -->
+<div class="page z1" id="page-voice">
+  <div class="page-hero" style="background:linear-gradient(180deg,rgba(45,212,191,.05) 0%,transparent 100%)">
+    <div class="page-hero-inner">
+      <div class="badge badge-teal" style="margin-bottom:.75rem">🎤 Voice Powered</div>
+      <h1>Voice AI Assistant</h1>
+      <p>Speak any question in Hindi, Marathi, or English — get instant intelligent answers read aloud</p>
+    </div>
+  </div>
+  <div class="voice-page-inner">
+
+    <!-- Headline -->
+    <div class="vp-headline">
+      <h1>Ask me <em>anything</em></h1>
+      <p>Tap the orb · speak your question · hear the answer</p>
+      <div class="vp-lang-chip"><div class="vp-lang-dot"></div><span id="vpLangChip">Auto-detect · English</span></div>
+    </div>
+
+    <!-- Big Orb -->
+    <div class="orb-zone">
+      <div class="big-orb-wrap" onclick="toggleVoicePage()" id="bigOrbWrap">
+        <div class="borb-ring" id="br1"></div>
+        <div class="borb-ring" id="br2"></div>
+        <div class="borb-ring" id="br3"></div>
+        <div class="big-orb" id="bigOrb">
+          <div class="orb-bars" id="orbBarsEl">
+            <div class="orb-b" id="ob1"></div><div class="orb-b" id="ob2"></div><div class="orb-b" id="ob3"></div>
+            <div class="orb-b" id="ob4"></div><div class="orb-b" id="ob5"></div><div class="orb-b" id="ob6"></div>
+            <div class="orb-b" id="ob7"></div><div class="orb-b" id="ob8"></div><div class="orb-b" id="ob9"></div>
+            <div class="orb-b" id="ob10"></div>
+          </div>
+          <div class="orb-glyph-big" id="bigOrbGlyph">🎙️</div>
+        </div>
+      </div>
+      <div class="orb-status" id="orbStatus"><div class="orb-status-dot"></div><span id="orbStatusTxt">Tap orb or button to speak</span></div>
+    </div>
+
+    <!-- Response card -->
+    <div class="vp-resp-card" id="vpRespCard" style="width:100%">
+      <div class="vp-you-row" id="vpYouRow">
+        <span class="vp-you-label">You</span>
+        <span class="vp-you-text ph" id="vpYouText">Your question appears here…</span>
+        <span class="vp-det-lang" id="vpDetLang" style="display:none">EN</span>
+      </div>
+      <div class="vp-ans-area">
+        <div class="vp-ans-label">Answer</div>
+        <div class="vp-ans-text ph" id="vpAnsText">Waiting for your question…</div>
+        <div class="vp-prog" id="vpProg"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="vp-ctrl-row">
+      <button class="vp-icon-btn" onclick="replayVoicePage()" title="Replay answer">🔊</button>
+      <button class="vp-mic-btn" id="vpMicBtn" onclick="toggleVoicePage()">
+        <span id="vpMicIco">🎤</span><span id="vpMicTxt">Tap to Speak</span>
+      </button>
+      <button class="vp-icon-btn" onclick="stopVoiceSpeech()" title="Stop speaking">⏹</button>
+      <button class="vp-icon-btn" onclick="copyVoiceAns()" title="Copy answer">📋</button>
+      <button class="vp-icon-btn" onclick="shareVoiceWA()" title="Share on WhatsApp">💬</button>
+    </div>
+
+    <!-- Text input -->
+    <div class="vp-text-row">
+      <input class="vp-text-in" id="vpTextIn" placeholder="Or type your question here — any language…" onkeydown="if(event.key==='Enter')vpSendText()">
+      <button class="vp-send-btn" onclick="vpSendText()">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 10L17 3l-7 14-1.5-7L3 10z" fill="white"/></svg>
+      </button>
+    </div>
+
+    <!-- Settings strip -->
+    <div class="vp-settings-row">
+      <div class="vps-item">
+        <span class="vps-label">Auto-speak</span>
+        <div class="tog on" id="vpTogAS" onclick="toggleTog(this,'autoSpeak')"><div class="tog-k"></div></div>
+      </div>
+      <div class="vps-item">
+        <span class="vps-label">Language</span>
+        <div class="lang-row" style="background:var(--bg3)">
+          <button class="lang-btn active" onclick="setLangVP('en',this)">EN</button>
+          <button class="lang-btn" onclick="setLangVP('hi',this)">हिं</button>
+          <button class="lang-btn" onclick="setLangVP('mr',this)">मर</button>
+        </div>
+      </div>
+      <div class="vps-item" style="margin-left:auto">
+        <span class="vps-label" style="font-size:.72rem;color:var(--t3)">Space = speak · Esc = stop</span>
+      </div>
+    </div>
+
+    <!-- Quick questions -->
+    <div class="vp-quick">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.65rem">Quick Questions</div>
+      <div class="vp-qcats" id="vpQCats"></div>
+      <div class="vp-qgrid" id="vpQGrid"></div>
+    </div>
+
+    <!-- History -->
+    <div class="vp-history" id="vpHistBlock">
+      <div class="vph-head">
+        <div class="vph-title">Recent Conversations</div>
+        <button class="vph-clear" onclick="clearVPHistory()">Clear all</button>
+      </div>
+      <div class="vph-list" id="vpHistList">
+        <div class="vp-empty"><div class="vpe-icon">💬</div><p>Ask your first question to get started!</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-zone" id="toastZone"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   CORE CONFIG
+══════════════════════════════════════════════ */
+const API = 'https://api.anthropic.com/v1/messages';
+const MDL = 'claude-sonnet-4-20250514';
+const cfg = { autoSpeak: true };
+
+let currentLang = 'en';
+let aiHistory = [];
+let careerHistory = [];
+let activeCareerTopic = 'career_path';
+let voiceListening = false;
+let voiceRecog = null;
+let voiceLastAns = '';
+let waveTimer = null;
+let posts = [];
+let voiceRecogs = {}; // for input buttons
+
+const LC = { en:'en-IN', hi:'hi-IN', mr:'mr-IN' };
+const LN = { en:'English', hi:'हिंदी', mr:'मराठी' };
+
+/* ══════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════ */
+function nav(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nl-' + id)?.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo(0, 0);
+  if (id === 'knowledge') renderKnowledge();
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════════
+   LANGUAGE
+══════════════════════════════════════════════ */
+function setLang(l, btn) {
+  currentLang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ══════════════════════════════════════════════
+   TOGGLE
+══════════════════════════════════════════════ */
+function toggleTog(el, key) {
+  cfg[key] = !cfg[key];
+  el.classList.toggle('on', cfg[key]);
+  // sync all toggles for same key
+  document.querySelectorAll(`[onclick*="'${key}'"]`).forEach(t => t.classList.toggle('on', cfg[key]));
+}
+
+/* ══════════════════════════════════════════════
+   CLAUDE API
+══════════════════════════════════════════════ */
+async function callClaude(messages, sys) {
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: MDL, max_tokens: 1000, system: sys, messages })
+  });
+  if (!r.ok) { const e = await r.json(); throw new Error(e.error?.message || `Error ${r.status}`); }
+  const d = await r.json();
+  return d.content?.[0]?.text || 'No response.';
+}
+
+const SYS_GENERAL = `You are Sahayak AI, a helpful assistant for Indian communities. Answer any question about: government schemes, career guidance, education, scholarships, legal rights, health services, skill development, business, science, general knowledge, and more. Always respond in the same language the user writes in (Hindi, Marathi, or English). Be clear, practical, and warm. Keep answers concise but complete.`;
+
+const CAREER_SYS = {
+  career_path:'Expert Career Counselor for India. Help choose the right career path. Give specific advice with qualifications required, salary ranges in INR, growth prospects, and concrete first steps. Respond in user\'s language.',
+  resume:'Expert Resume Writing Coach for Indian job market. Give specific tips, format advice, ATS optimization, and examples. Respond in user\'s language.',
+  interview:'Expert Interview Coach for India. Provide tips, common questions with sample answers, HR and technical round guidance. Respond in user\'s language.',
+  skills:'Skill Development Expert for India. Recommend specific in-demand skills, free/paid courses, SWAYAM, PMKVY, certifications with realistic timelines. Respond in user\'s language.',
+  higher_ed:'Education Advisor for India. Help with JEE/NEET/CAT and other entrance exams, admissions, scholarships, and study abroad guidance. Practical, affordable options. Respond in user\'s language.',
+  business:'Business Startup Advisor for India. Help with MSME registration, PM Mudra Loan, market research, legal requirements. Step-by-step guidance for Indian markets. Respond in user\'s language.',
+  govt_jobs:'Government Job Expert for India. Assist with UPSC, SSC, banking, railways, state PSC preparation. Include exam patterns, best books, strategy, and realistic timelines. Respond in user\'s language.',
+  abroad:'Study/Work Abroad Advisor for Indians. Visas, scholarships, top universities, work permits, cost comparisons. Practical, affordable advice. Respond in user\'s language.',
+  salary:'Salary Negotiation Expert for India. Help assess market value, negotiate salary, understand pay packages. Include actual salary ranges by role and city. Respond in user\'s language.',
+};
+
+/* ══════════════════════════════════════════════
+   CHAT HELPERS
+══════════════════════════════════════════════ */
+function appendMsg(cid, type, text, spk = false, style = '') {
+  const c = document.getElementById(cid);
+  const g = document.createElement('div');
+  g.className = 'msg-row' + (type === 'user' ? ' user' : '');
+  const isCareer = cid === 'careerMessages';
+  const avCls = type === 'user' ? 'msg-av-user' : (isCareer ? 'career-av' : 'msg-av-ai');
+  const avTxt = type === 'user' ? '👤' : (isCareer ? '🎯' : 'AI');
+  const avStyle = isCareer && type === 'ai' ? 'width:32px;height:32px;font-size:.85rem;flex-shrink:0' : '';
+  const bubStyle = style || (isCareer && type === 'ai' ? 'border-color:rgba(236,72,153,.18);background:rgba(236,72,153,.04)' : type === 'user' ? '' : '');
+  g.innerHTML = `<div class="${avCls}" style="${avStyle}">${avTxt}</div>
+    <div class="msg-bubble" style="${bubStyle}">
+      <div class="msg-text">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+      <div class="msg-meta"><span class="msg-time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>${spk ? `<button class="msg-speak" onclick="speak(this.closest('.msg-bubble').querySelector('.msg-text').innerText)">🔊</button>` : ''}</div>
+    </div>`;
+  c.appendChild(g); c.scrollTop = c.scrollHeight;
+}
+
+function showTyping(cid) {
+  const c = document.getElementById(cid);
+  const id = 'typ' + Date.now();
+  const isCareer = cid === 'careerMessages';
+  c.insertAdjacentHTML('beforeend', `<div class="msg-row" id="${id}">
+    <div class="${isCareer ? 'career-av" style="width:32px;height:32px;font-size:.85rem;flex-shrink:0' : 'msg-av-ai"'} style="opacity:.5">${isCareer ? '🎯' : 'AI'}</div>
+    <div class="msg-bubble" ${isCareer ? 'style="border-color:rgba(236,72,153,.15)"' : ''}><div class="type-dots"><div class="type-d"></div><div class="type-d"></div><div class="type-d"></div></div></div>
+  </div>`);
+  c.scrollTop = c.scrollHeight;
+  return id;
+}
+function rmTyping(id) { document.getElementById(id)?.remove(); }
+
+/* ══════════════════════════════════════════════
+   AI ASSISTANT PAGE
+══════════════════════════════════════════════ */
+async function sendAI() {
+  const inp = document.getElementById('aiInput');
+  const msg = inp.value.trim(); if (!msg) return;
+  inp.value = '';
+  appendMsg('aiMessages', 'user', msg);
+  const tid = showTyping('aiMessages');
+  aiHistory.push({ role: 'user', content: msg });
+  try {
+    const reply = await callClaude(aiHistory, SYS_GENERAL);
+    rmTyping(tid);
+    appendMsg('aiMessages', 'ai', reply, true);
+    aiHistory.push({ role: 'assistant', content: reply });
+    if (cfg.autoSpeak) speak(reply);
+  } catch (e) {
+    rmTyping(tid);
+    const fb = e.message.includes('401') || e.message.includes('API')
+      ? '🔑 API key needed. Please add your Anthropic API key to activate AI responses.'
+      : `⚠️ ${e.message}`;
+    appendMsg('aiMessages', 'ai', fb, false);
+    toast(fb.slice(0, 70), 'err');
+  }
+}
+
+function quickAI(q) { nav('ai'); document.getElementById('aiInput').value = q; sendAI(); }
+
+/* ══════════════════════════════════════════════
+   CAREER GUIDANCE PAGE
+══════════════════════════════════════════════ */
+async function sendCareer() {
+  const inp = document.getElementById('careerInput');
+  const msg = inp.value.trim(); if (!msg) return;
+  inp.value = '';
+  appendMsg('careerMessages', 'user', msg);
+  const tid = showTyping('careerMessages');
+  careerHistory.push({ role: 'user', content: msg });
+  const sys = CAREER_SYS[activeCareerTopic] || CAREER_SYS.career_path;
+  try {
+    const reply = await callClaude(careerHistory, sys);
+    rmTyping(tid);
+    appendMsg('careerMessages', 'ai', reply, true);
+    careerHistory.push({ role: 'assistant', content: reply });
+    if (cfg.autoSpeak) speak(reply);
+  } catch (e) {
+    rmTyping(tid);
+    const fb = e.message.includes('401') || e.message.includes('API')
+      ? '🔑 API key needed. Please add your Anthropic API key.'
+      : `⚠️ ${e.message}`;
+    appendMsg('careerMessages', 'ai', fb, false);
+  }
+}
+
+function careerQ(q) { document.getElementById('careerInput').value = q; sendCareer(); }
+
+function setCareerTopic(btn, topic) {
+  document.querySelectorAll('.career-topics .topic-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCareerTopic = topic;
+  careerHistory = [];
+  toast('Topic: ' + topic.replace(/_/g, ' '), 'info');
+}
+
+/* ══════════════════════════════════════════════
+   COMMUNITY PAGE
+══════════════════════════════════════════════ */
+const samplePosts = [
+  { author: 'Priya Sharma', av: '👩', tag: 'Success Story', tagClass: 'badge-green', body: 'Used Sahayak AI to find PM Kisan scheme and got ₹6000! The AI explained the whole process step by step in Hindi. Thank you Sahayak! 🙏', likes: 24, time: '2h ago', color: '#22c55e' },
+  { author: 'Ramesh Patel', av: '👨', tag: 'Job Seeker', tagClass: 'badge-amber', body: 'The career guidance AI helped me prepare for my interview at TCS. It gave me 15 practice questions and feedback on my answers. Got the job! 🎉', likes: 18, time: '5h ago', color: '#f59e0b' },
+  { author: 'Sunita Devi', av: '👩', tag: 'Farmer', tagClass: 'badge-teal', body: 'मेरे पति को PM Kisan की जानकारी नहीं थी। AI ने हमें सब कुछ समझाया और हम अब रजिस्ट्रेशन कर चुके हैं। बहुत अच्छा platform है!', likes: 31, time: '1d ago', color: '#2dd4bf' },
+  { author: 'Arjun Singh', av: '👦', tag: 'Student', tagClass: 'badge-teal', body: 'Got a scholarship worth ₹50,000 through the Knowledge Hub. The AI told me exactly which documents to prepare and which portal to apply on. 📚', likes: 42, time: '2d ago', color: '#818cf8' },
+];
+
+function renderPosts() {
+  const feed = document.getElementById('postFeed');
+  feed.innerHTML = '';
+  const allPosts = [...posts, ...samplePosts];
+  document.getElementById('statPosts').textContent = allPosts.length;
+  allPosts.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'post-card';
+    d.innerHTML = `
+      <div class="post-header">
+        <div class="post-av" style="background:${p.color || '#6366f1'}22;border:1px solid ${p.color || '#6366f1'}33">${p.av}</div>
+        <div><div class="post-author">${p.author}</div><div class="post-meta">${p.time || 'Just now'}</div></div>
+        <span class="badge ${p.tagClass || 'badge-teal'} post-tag">${p.tag}</span>
+      </div>
+      <div class="post-body">${p.body}</div>
+      <div class="post-footer">
+        <button class="post-btn" onclick="likePost(${i})">❤️ ${p.likes || 0}</button>
+        <button class="post-btn">💬 Reply</button>
+        <button class="post-btn" onclick="askAbout('${p.body.replace(/'/g,"\\'").slice(0,80)}')">🤖 Ask AI</button>
+      </div>`;
+    feed.appendChild(d);
+  });
+}
+
+function likePost(i) { /* visual only */ toast('❤️ Liked!', 'ok'); }
+
+function submitPost() {
+  const inp = document.getElementById('postInput');
+  const body = inp.value.trim();
+  if (!body) { toast('Write something first', 'err'); return; }
+  posts.unshift({ author: 'You', av: '👤', tag: 'Community', tagClass: 'badge-teal', body, likes: 0, time: 'Just now', color: '#2dd4bf' });
+  inp.value = '';
+  renderPosts();
+  toast('Posted!', 'ok');
+}
+
+function askAbout(topic) {
+  if (!topic) return;
+  nav('ai');
+  document.getElementById('aiInput').value = `Tell me more about: ${topic}`;
+  sendAI();
+}
+
+/* ══════════════════════════════════════════════
+   KNOWLEDGE HUB
+══════════════════════════════════════════════ */
+const knowCards = [
+  { cat:'agri', icon:'🌾', title:'PM Kisan Samman Nidhi', desc:'₹6,000/year direct benefit transfer for farmers. Eligibility, application, and status check guide.', tags:['Farmers','PM Scheme','₹6000'], query:'Explain PM Kisan Samman Nidhi scheme — eligibility, how to apply, and check status' },
+  { cat:'agri', icon:'🌱', title:'Fasal Bima Yojana', desc:'Crop insurance scheme to protect farmers from losses due to natural calamities.', tags:['Insurance','Crops','Risk'], query:'How to apply for Pradhan Mantri Fasal Bima Yojana crop insurance' },
+  { cat:'agri', icon:'💳', title:'Kisan Credit Card', desc:'Low-interest credit card for farmers to meet agricultural and allied needs.', tags:['Loan','Credit','Banks'], query:'How to get Kisan Credit Card — eligibility and application process' },
+  { cat:'edu', icon:'🎓', title:'National Scholarships', desc:'Post-matric and pre-matric scholarships for SC/ST/OBC students on NSP portal.', tags:['Scholarship','SC/ST','NSP'], query:'National Scholarship Portal scholarships for SC ST OBC students — how to apply' },
+  { cat:'edu', icon:'📱', title:'SWAYAM Free Courses', desc:'Government platform offering 3,000+ free online courses from IITs and central universities.', tags:['Free','Online','IIT'], query:'How to enroll in free SWAYAM courses for career development' },
+  { cat:'edu', icon:'🏫', title:'Navodaya Vidyalayas', desc:'Free residential schools with quality education for rural students across India.', tags:['School','Rural','Free'], query:'How to apply for Jawahar Navodaya Vidyalaya admission — process and eligibility' },
+  { cat:'health', icon:'🏥', title:'Ayushman Bharat', desc:'₹5 lakh health insurance per family per year for 50+ crore poor families under PMJAY.', tags:['Insurance','₹5 Lakh','Hospital'], query:'How to check eligibility and apply for Ayushman Bharat PM-JAY health scheme' },
+  { cat:'health', icon:'💊', title:'Jan Aushadhi Stores', desc:'Generic medicines at 50–90% lower prices at 9,000+ PM Jan Aushadhi Kendras.', tags:['Medicine','Affordable','Generic'], query:'Where to find Jan Aushadhi stores and what medicines are available' },
+  { cat:'housing', icon:'🏠', title:'PM Awas Yojana', desc:'Affordable housing loans and subsidies for urban and rural poor to build or buy a home.', tags:['Home','Loan','Subsidy'], query:'PM Awas Yojana eligibility, subsidy amount, and how to apply online' },
+  { cat:'housing', icon:'🔌', title:'Saubhagya Yojana', desc:'Free electricity connection to every household under PM Saubhagya scheme.', tags:['Electricity','BPL','Free'], query:'How to get free electricity connection under Saubhagya scheme' },
+  { cat:'skill', icon:'🛠️', title:'PM Kaushal Vikas', desc:'Free skill training and certification under PMKVY to improve employability of youth.', tags:['Free Training','Youth','Jobs'], query:'How to register for free PMKVY skill training near me and get certified' },
+  { cat:'skill', icon:'💼', title:'Employment Exchange', desc:'Register with state employment exchanges for government job notifications and placement.', tags:['Jobs','Registration','Govt'], query:'How to register with employment exchange for government job notifications' },
+  { cat:'women', icon:'👩', title:'Beti Bachao Beti Padhao', desc:'Save and educate the girl child — support programs and Sukanya Samriddhi Yojana.', tags:['Girls','Savings','Education'], query:'Beti Bachao Beti Padhao scheme benefits and Sukanya Samriddhi account details' },
+  { cat:'women', icon:'🔵', title:'Ujjwala Yojana', desc:'Free LPG gas connection to women in BPL households for clean cooking fuel.', tags:['LPG','BPL','Free'], query:'How to get free LPG connection under PM Ujjwala Yojana scheme' },
+  { cat:'women', icon:'🤝', title:'Self Help Groups', desc:'Join a women\'s SHG for microfinance, skill training, and financial independence.', tags:['SHG','Microfinance','Women'], query:'How to form or join a Women Self Help Group for loans and income' },
+  { cat:'edu', icon:'📖', title:'Right to Education', desc:'Every child aged 6–14 has right to free and compulsory education under RTE Act 2009.', tags:['Rights','6-14 Years','School'], query:'What are my rights under the Right to Education Act and how to use them' },
+];
+
+let activeKnowCat = 'all';
+let knowSearch = '';
+
+function renderKnowledge() {
+  const grid = document.getElementById('knowGrid');
+  const filtered = knowCards.filter(c =>
+    (activeKnowCat === 'all' || c.cat === activeKnowCat) &&
+    (!knowSearch || c.title.toLowerCase().includes(knowSearch) || c.desc.toLowerCase().includes(knowSearch))
+  );
+  grid.innerHTML = filtered.map(c => `
+    <div class="know-card ${c.cat}" onclick="askAbout('${c.query.replace(/'/g,"\\'")}')">
+      <div class="kc-icon">${c.icon}</div>
+      <div class="kc-title">${c.title}</div>
+      <div class="kc-desc">${c.desc}</div>
+      <div class="kc-tags">${c.tags.map(t => `<span class="kc-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function filterKnowCat(cat, btn) {
+  activeKnowCat = cat;
+  document.querySelectorAll('.kcat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderKnowledge();
+}
+
+function filterKnow(val) {
+  knowSearch = val.toLowerCase();
+  renderKnowledge();
+}
+
+/* ══════════════════════════════════════════════
+   OPPORTUNITIES
+══════════════════════════════════════════════ */
+async function findOpportunities() {
+  const cat   = document.getElementById('oppCat').value;
+  const type  = document.getElementById('oppType').value;
+  const state = document.getElementById('oppState').value;
+  const res   = document.getElementById('oppResults');
+
+  res.innerHTML = `<div class="loading-state"><div class="spinner"></div>Finding ${type} for ${cat} in ${state}…</div>`;
+
+  try {
+    const prompt = `List exactly 6 specific ${type} opportunities in India for: ${cat} in ${state}. For each, provide:
+1. Name (bold)
+2. Description (1-2 sentences)
+3. Eligibility criteria
+4. How to apply (specific portal or steps)
+5. Deadline or timeline if applicable
+
+Format as a clear numbered list. Be specific with actual schemes, companies, or programs that exist. Respond in ${currentLang === 'hi' ? 'Hindi' : currentLang === 'mr' ? 'Marathi' : 'English'}.`;
+
+    const reply = await callClaude([{ role: 'user', content: prompt }], SYS_GENERAL);
+    res.innerHTML = `
+      <div style="margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between">
+        <div class="section-label">Results for ${cat} — ${type}</div>
+        <span style="font-size:.78rem;color:var(--t3)">${state}</span>
+      </div>
+      <div class="card">
+        <div style="font-size:.875rem;color:var(--t2);line-height:1.9;white-space:pre-line">${reply}</div>
+        <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="findOpportunities()">🔄 Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="nav('ai')">Ask more questions →</button>
+        </div>
+      </div>`;
+  } catch (e) {
+    res.innerHTML = `<div class="card"><div style="color:var(--rose)">⚠️ ${e.message.includes('401') || e.message.includes('API') ? 'API key needed to find opportunities.' : e.message}</div></div>`;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════════ */
+function submitContact() {
+  const name = document.getElementById('ctName').value.trim();
+  const email = document.getElementById('ctEmail').value.trim();
+  const msg = document.getElementById('ctMsg').value.trim();
+  if (!name || !email || !msg) { toast('Please fill all fields', 'err'); return; }
+  toast('✅ Message sent! We\'ll respond within 24 hours.', 'ok');
+  document.getElementById('ctName').value = '';
+  document.getElementById('ctEmail').value = '';
+  document.getElementById('ctMsg').value = '';
+}
+
+/* ══════════════════════════════════════════════
+   VOICE INPUT (for chat inputs)
+══════════════════════════════════════════════ */
+function toggleVoiceInput(inputId, btnId, callback) {
+  const btn = document.getElementById(btnId);
+  const key = btnId;
+  if (voiceRecogs[key]) {
+    try { voiceRecogs[key].stop(); } catch(e) {}
+    voiceRecogs[key] = null;
+    btn.classList.remove('on');
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Voice not supported. Use Chrome or Edge.', 'err'); return; }
+  const rec = new SR();
+  rec.lang = LC[currentLang] || 'en-IN';
+  rec.continuous = false; rec.interimResults = true;
+  rec.onresult = e => {
+    const t = Array.from(e.results).map(r => r[0].transcript).join('');
+    document.getElementById(inputId).value = t;
+    if (e.results[0].isFinal) { btn.classList.remove('on'); voiceRecogs[key] = null; callback(); }
+  };
+  rec.onerror = () => { btn.classList.remove('on'); voiceRecogs[key] = null; };
+  rec.onend = () => { btn.classList.remove('on'); voiceRecogs[key] = null; };
+  voiceRecogs[key] = rec;
+  btn.classList.add('on');
+  try { rec.start(); } catch(e) { btn.classList.remove('on'); voiceRecogs[key] = null; }
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING VOICE ASSISTANT
+══════════════════════════════════════════════ */
+function toggleVoicePanel() {
+  const panel = document.getElementById('voicePanel');
+  panel.classList.toggle('open');
+}
+function closeVoice() {
+  document.getElementById('voicePanel').classList.remove('open');
+  if (voiceListening) stopVoiceListen();
+}
+
+function toggleVoiceListen() {
+  voiceListening ? stopVoiceListen() : startVoiceListen();
+}
+
+function startVoiceListen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Voice not supported. Please use Chrome or Edge.', 'err'); return; }
+  const rec = new SR();
+  rec.lang = LC[currentLang] || 'en-IN';
+  rec.continuous = false; rec.interimResults = true;
+  rec.onresult = e => {
+    const t = Array.from(e.results).map(r => r[0].transcript).join('');
+    document.getElementById('vpTranscript').textContent = t;
+    if (e.results[0].isFinal) { stopVoiceListen(); handleVoiceQuery(t); }
+  };
+  rec.onerror = e => {
+    stopVoiceListen();
+    if (e.error === 'not-allowed') toast('Microphone blocked. Allow mic in browser settings.', 'err');
+    else toast('No speech detected. Try again.', 'err');
+  };
+  rec.onend = () => { if (voiceListening) stopVoiceListen(); };
+  voiceRecog = rec;
+  voiceListening = true;
+  document.getElementById('voiceFab').classList.add('on');
+  document.getElementById('vpListenBtn').classList.add('on');
+  document.getElementById('vpListenBtn').innerHTML = '⏹ Stop Listening';
+  document.getElementById('vpStatus').textContent = '🔴 Listening… speak now';
+  document.getElementById('vpTranscript').textContent = 'Listening…';
+  document.getElementById('vpResponse').classList.remove('show');
+  startVoiceWave();
+  try { rec.start(); } catch(e) { stopVoiceListen(); }
+}
+
+function stopVoiceListen() {
+  voiceListening = false;
+  if (voiceRecog) { try { voiceRecog.stop(); } catch(e) {} voiceRecog = null; }
+  document.getElementById('voiceFab').classList.remove('on');
+  document.getElementById('vpListenBtn').classList.remove('on');
+  document.getElementById('vpListenBtn').innerHTML = '🎤 Start Listening';
+  document.getElementById('vpStatus').textContent = 'Tap the button to speak your question';
+  stopVoiceWave();
+}
+
+async function handleVoiceQuery(query) {
+  if (!query.trim()) return;
+  document.getElementById('vpStatus').textContent = '🤔 Getting your answer…';
+  const resp = document.getElementById('vpResponse');
+  resp.textContent = '…'; resp.classList.add('show');
+  try {
+    const reply = await callClaude([{ role: 'user', content: query }],
+      'You are a friendly voice assistant. Answer any question briefly and clearly in 2-4 sentences since it will be read aloud. Respond in the same language as the user (Hindi, Marathi, or English).');
+    resp.textContent = reply;
+    voiceLastAns = reply;
+    document.getElementById('vpStatus').textContent = '✅ Here is your answer:';
+    speak(reply);
+  } catch (e) {
+    resp.textContent = e.message.includes('401') || e.message.includes('API') ? '🔑 API key needed to activate.' : '⚠️ Could not connect. Check internet.';
+    document.getElementById('vpStatus').textContent = 'Error. Please try again.';
+  }
+}
+
+function replayVoice() {
+  if (voiceLastAns) speak(voiceLastAns);
+  else toast('Nothing to replay yet', 'err');
+}
+
+function startVoiceWave() {
+  const bars = Array.from({length:7}, (_,i) => document.getElementById(`vb${i+1}`));
+  waveTimer = setInterval(() => bars.forEach(b => { if(b) b.style.height = (4 + Math.random() * 28) + 'px'; }), 80);
+}
+function stopVoiceWave() {
+  if (waveTimer) { clearInterval(waveTimer); waveTimer = null; }
+  Array.from({length:7}, (_,i) => document.getElementById(`vb${i+1}`)).forEach(b => { if(b) b.style.height = '4px'; });
+}
+
+/* ══════════════════════════════════════════════
+   TTS
+══════════════════════════════════════════════ */
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g,'').replace(/[✓✗🎯🤖📚💼🏛️🎤🔊✈️🛤️🎙️📄🛠️🎓🏪💰⚖️🏥🌾🏠🔬🧠☀️🎉👋🙏]/g,''));
+  u.lang = LC[currentLang] || 'en-IN';
+  u.rate = 0.92; u.pitch = 1.0;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+function toast(msg, type = 'info') {
+  const z = document.getElementById('toastZone');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  z.appendChild(t);
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 350); }, 3500);
+}
+
+/* ══════════════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && document.activeElement === document.body) {
+    e.preventDefault();
+    document.getElementById('voicePanel').classList.add('open');
+    toggleVoiceListen();
+  }
+  if (e.code === 'Escape') {
+    stopVoiceListen();
+    window.speechSynthesis?.cancel();
+    closeVoice();
+  }
+});
+
+/* ══════════════════════════════════════════════
+   AUTH / LOGIN SYSTEM
+══════════════════════════════════════════════ */
+let currentUser = JSON.parse(localStorage.getItem('sv_user') || 'null');
+
+function openLogin() {
+  const overlay = document.getElementById('authOverlay');
+  overlay.classList.add('open');
+  if (currentUser) showProfilePanel();
+  else showAuthPanel();
+}
+
+function closeLogin() {
+  document.getElementById('authOverlay').classList.remove('open');
+}
+
+function authOverlayClick(e) {
+  if (e.target === document.getElementById('authOverlay')) closeLogin();
+}
+
+function showAuthPanel() {
+  document.getElementById('authFormPanel').style.display = '';
+  document.getElementById('profilePanel').style.display = 'none';
+}
+
+function showProfilePanel() {
+  document.getElementById('authFormPanel').style.display = 'none';
+  document.getElementById('profilePanel').style.display = '';
+  const u = currentUser;
+  document.getElementById('profileBigAv').textContent = u.name ? u.name[0].toUpperCase() : '👤';
+  document.getElementById('profileNameLg').textContent = u.name || 'User';
+  document.getElementById('profileEmailLg').textContent = u.email || '';
+  document.getElementById('psQ').textContent = vpHistory.length + aiHistory.length;
+  document.getElementById('psLang').textContent = (LN[currentLang] || 'EN').slice(0, 2).toUpperCase();
+  document.getElementById('profileSince').textContent = u.since || 'Today';
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('authTabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('authTabSignup').classList.toggle('active', tab === 'signup');
+  document.getElementById('authLoginSection').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('authSignupSection').style.display = tab === 'signup' ? '' : 'none';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !email.includes('@')) { toast('Enter a valid email', 'err'); return; }
+  if (!pass) { toast('Enter your password', 'err'); return; }
+  currentUser = { name: email.split('@')[0], email, since: new Date().toLocaleDateString() };
+  localStorage.setItem('sv_user', JSON.stringify(currentUser));
+  updateNavUser();
+  showProfilePanel();
+  toast('✅ Welcome back, ' + currentUser.name + '!', 'ok');
+}
+
+function doSignup() {
+  const name  = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass  = document.getElementById('signupPass').value;
+  const lang  = document.getElementById('signupLang').value;
+  if (!name) { toast('Enter your name', 'err'); return; }
+  if (!email || !email.includes('@')) { toast('Enter a valid email', 'err'); return; }
+  if (!pass || pass.length < 6) { toast('Password must be at least 6 characters', 'err'); return; }
+  currentUser = { name, email, lang, since: new Date().toLocaleDateString() };
+  localStorage.setItem('sv_user', JSON.stringify(currentUser));
+  currentLang = lang;
+  updateNavUser();
+  showProfilePanel();
+  toast('🎉 Account created! Welcome, ' + name + '!', 'ok');
+}
+
+function socialAuth(provider) {
+  const names = { Google: 'Google User', Phone: 'Phone User' };
+  currentUser = { name: names[provider] || provider, email: provider.toLowerCase() + '@auth.com', since: new Date().toLocaleDateString() };
+  localStorage.setItem('sv_user', JSON.stringify(currentUser));
+  updateNavUser();
+  showProfilePanel();
+  toast('✅ Signed in with ' + provider, 'ok');
+}
+
+function doSignout() {
+  lpDoSignout();
+}
+
+function setLangFromProfile(l) {
+  currentLang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+}
+
+function updateNavUser() {
+  const btn   = document.getElementById('navUserBtn');
+  const av    = document.getElementById('navUserAv');
+  const label = document.getElementById('navUserLabel');
+  if (currentUser) {
+    av.textContent    = currentUser.name[0].toUpperCase();
+    label.textContent = currentUser.name.split(' ')[0];
+    btn.classList.add('logged');
+  } else {
+    av.textContent    = '👤';
+    label.textContent = 'Sign In';
+    btn.classList.remove('logged');
+  }
+}
+
+/* ══════════════════════════════════════════════
+   VOICE AI PAGE — STATE
+══════════════════════════════════════════════ */
+let vpListening = false, vpSpeaking = false, vpThinking = false;
+let vpRec = null, vpWaveT = null;
+let vpLastQ = '', vpLastA = '';
+let vpHistory = JSON.parse(localStorage.getItem('sv_vp_hist') || '[]');
+let vpActiveCat = 'Career';
+let vpVoiceRecog = null;
+
+const VP_QQ = {
+  Career:[
+    {e:'🎯',t:'Career after 12th science'},{e:'💼',t:'Top jobs for freshers'},
+    {e:'📄',t:'Resume tips for first job'},{e:'🎙️',t:'Crack job interviews'},
+    {e:'🛠️',t:'Top skills to learn in 2025'},{e:'🚀',t:'How to start a business'},
+  ],
+  India:[
+    {e:'🏛️',t:'PM Kisan scheme eligibility'},{e:'💰',t:'Mudra loan for business'},
+    {e:'🏥',t:'Ayushman Bharat benefits'},{e:'📚',t:'Scholarship for SC ST students'},
+    {e:'🏠',t:'PM Awas Yojana housing loan'},{e:'🌾',t:'Kisan Credit Card apply'},
+  ],
+  Science:[
+    {e:'🔬',t:'What is DNA'},{e:'🌍',t:'How does gravity work'},
+    {e:'🧠',t:'How does the brain work'},{e:'💻',t:'What is machine learning'},
+    {e:'☀️',t:'How solar energy works'},{e:'🚀',t:'How do rockets work'},
+  ],
+  General:[
+    {e:'🌏',t:'Capital of Australia'},{e:'📰',t:'Benefits of reading daily'},
+    {e:'💧',t:'Benefits of drinking water'},{e:'⚖️',t:'My rights as Indian citizen'},
+    {e:'🤔',t:'What is artificial intelligence'},{e:'📈',t:'How to save money wisely'},
+  ],
+};
+
+/* ── build quick chips ── */
+function buildVPQuick() {
+  const cats = document.getElementById('vpQCats');
+  cats.innerHTML = '';
+  Object.keys(VP_QQ).forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'vp-qcat' + (k === vpActiveCat ? ' active' : '');
+    b.textContent = k;
+    b.onclick = () => { vpActiveCat = k; buildVPQuick(); };
+    cats.appendChild(b);
+  });
+  const grid = document.getElementById('vpQGrid');
+  grid.innerHTML = '';
+  VP_QQ[vpActiveCat].forEach(q => {
+    const c = document.createElement('button');
+    c.className = 'vp-qchip';
+    c.innerHTML = `<span>${q.e}</span><span>${q.t}</span>`;
+    c.onclick = () => vpAskQuestion(q.t);
+    grid.appendChild(c);
+  });
+}
+
+/* ── detect language ── */
+function detectLang(t) {
+  if (!t) return 'en';
+  if (/[\u0900-\u097F]/.test(t)) return /\b(आहे|मी|तू|आपण|हे)\b/.test(t) ? 'mr' : 'hi';
+  if (/[\u0C00-\u0C7F]/.test(t)) return 'te';
+  if (/[\u0B80-\u0BFF]/.test(t)) return 'ta';
+  return 'en';
+}
+
+/* ── set orb state ── */
+function setOrbState(state) {
+  const orb    = document.getElementById('bigOrb');
+  const glph   = document.getElementById('bigOrbGlyph');
+  const sr     = document.getElementById('orbStatus');
+  const stxt   = document.getElementById('orbStatusTxt');
+  const mbtn   = document.getElementById('vpMicBtn');
+  const rings  = [document.getElementById('br1'), document.getElementById('br2'), document.getElementById('br3')];
+
+  ['rls','thnk','spk'].forEach(c => { orb.classList.remove(c); sr.classList.remove(c); rings.forEach(r => r.classList.remove('rls','spk')); });
+  stopOrbWave();
+
+  if (state === 'idle') {
+    glph.style.display = 'block'; stxt.textContent = 'Tap orb or button to speak';
+    mbtn.innerHTML = '<span id="vpMicIco">🎤</span><span id="vpMicTxt">Tap to Speak</span>';
+    mbtn.classList.remove('stop'); mbtn.disabled = false;
+  } else if (state === 'listen') {
+    orb.classList.add('rls'); sr.classList.add('rls'); rings.forEach(r => r.classList.add('rls'));
+    glph.style.display = 'none'; stxt.textContent = '🔴 Listening…';
+    mbtn.innerHTML = '<span>⏹</span><span>Stop</span>'; mbtn.classList.add('stop');
+    startOrbWave('rls');
+  } else if (state === 'think') {
+    orb.classList.add('thnk'); sr.classList.add('thnk');
+    glph.style.display = 'none'; stxt.textContent = '🤔 Thinking…';
+    mbtn.innerHTML = '<span>⏳</span><span>Processing…</span>'; mbtn.classList.remove('stop'); mbtn.disabled = true;
+    startOrbWave('thnk');
+  } else if (state === 'speak') {
+    orb.classList.add('spk'); sr.classList.add('spk'); rings.forEach(r => r.classList.add('spk'));
+    glph.style.display = 'none'; stxt.textContent = '🔊 Speaking…';
+    mbtn.innerHTML = '<span>🎤</span><span>Tap to Speak</span>'; mbtn.classList.remove('stop'); mbtn.disabled = false;
+    startOrbWave('spk');
+  }
+}
+
+function startOrbWave(mode) {
+  stopOrbWave();
+  const bs = Array.from({ length: 10 }, (_, i) => document.getElementById('ob' + (i + 1)));
+  vpWaveT = setInterval(() => {
+    bs.forEach((b, i) => {
+      if (!b) return;
+      let h;
+      if (mode === 'rls')  h = 4 + Math.random() * 34;
+      else if (mode === 'thnk') { const t = Date.now() / 270; h = 7 + Math.sin(t + i * 0.55) * 18 + 8; }
+      else if (mode === 'spk')  h = 4 + Math.random() * 26;
+      b.style.height = h + 'px';
+    });
+  }, 72);
+}
+
+function stopOrbWave() {
+  if (vpWaveT) { clearInterval(vpWaveT); vpWaveT = null; }
+  Array.from({ length: 10 }, (_, i) => document.getElementById('ob' + (i + 1))).forEach(b => { if (b) b.style.height = '5px'; });
+}
+
+/* ── recognition ── */
+function makeVPRec() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const r = new SR();
+  r.continuous = false; r.interimResults = true;
+  r.lang = LC[currentLang] || 'en-IN';
+  r.onresult = e => {
+    const t = Array.from(e.results).map(x => x[0].transcript).join('');
+    setVPYouText(t, true);
+    if (e.results[0].isFinal) { stopVPListen(); vpAskQuestion(t); }
+  };
+  r.onerror = e => {
+    stopVPListen();
+    if (e.error === 'not-allowed') toast('Microphone blocked. Allow mic in browser settings.', 'err');
+    else toast('No speech detected. Please try again.', 'err');
+  };
+  r.onend = () => { if (vpListening) stopVPListen(); };
+  return r;
+}
+
+function toggleVoicePage() {
+  if (vpThinking) return;
+  vpListening ? stopVPListen() : startVPListen();
+}
+
+function startVPListen() {
+  if (vpSpeaking) stopVoiceSpeech();
+  vpRec = makeVPRec();
+  if (!vpRec) { toast('Voice not supported. Use Chrome or Edge.', 'err'); return; }
+  vpListening = true;
+  setOrbState('listen');
+  setVPYouText('', true);
+  document.getElementById('vpRespCard').classList.add('active');
+  try { vpRec.start(); } catch (e) { stopVPListen(); }
+}
+
+function stopVPListen() {
+  vpListening = false;
+  if (vpRec) { try { vpRec.stop(); } catch (e) {} vpRec = null; }
+  if (!vpThinking) setOrbState('idle');
+}
+
+/* ── ask question ── */
+async function vpAskQuestion(q) {
+  if (!q.trim() || vpThinking) return;
+  vpThinking = true; vpLastQ = q;
+  const det = detectLang(q); currentLang = det;
+  setVPYouText(q, false);
+  document.getElementById('vpDetLang').style.display = '';
+  document.getElementById('vpDetLang').textContent = (LN[det] || 'EN').slice(0, 2).toUpperCase();
+  document.getElementById('vpLangChip').textContent = 'Detected · ' + (LN[det] || 'English');
+  setOrbState('think'); showVPThink();
+  document.getElementById('vpRespCard').classList.add('active');
+  document.getElementById('vpProg').style.width = '0%';
+
+  let ans = '';
+  try {
+    ans = await callClaude([{ role: 'user', content: q }],
+      `You are Sahayak Voice AI, a friendly and helpful assistant for Indian communities. Answer any question clearly. Respond in the SAME language the user writes in. Keep the answer clear and helpful — it will be read aloud. ${cfg.autoSpeak ? 'Keep it 3-5 sentences.' : ''}`);
+  } catch (e) {
+    vpThinking = false;
+    const msg = e.message.includes('401') || e.message.includes('key')
+      ? '🔑 API key needed. Please add your Anthropic API key to activate AI responses.'
+      : '⚠️ Could not connect. Check your internet connection.';
+    showVPAns(msg, false);
+    setOrbState('idle');
+    toast(msg.slice(0, 70), 'err');
+    return;
+  }
+
+  vpThinking = false; vpLastA = ans;
+  showVPAns(ans, true);
+  addVPHistory(q, ans);
+  if (cfg.autoSpeak) await vpSpeakAnswer(ans);
+  else setOrbState('idle');
+
+  // update user stats
+  if (currentUser) { document.getElementById('psQ').textContent = vpHistory.length + aiHistory.length; }
+}
+
+function vpSendText() {
+  const inp = document.getElementById('vpTextIn');
+  const v = inp.value.trim();
+  if (!v || vpThinking) return;
+  inp.value = '';
+  vpAskQuestion(v);
+}
+
+/* ── UI helpers ── */
+function setVPYouText(t, live) {
+  const row = document.getElementById('vpYouRow');
+  const el  = document.getElementById('vpYouText');
+  if (!t) { row.classList.remove('live'); el.className = 'vp-you-text ph'; el.textContent = 'Your question appears here…'; return; }
+  row.classList.toggle('live', live);
+  el.className = 'vp-you-text' + (live ? ' live' : '');
+  el.textContent = t;
+}
+
+function showVPThink() {
+  const el = document.getElementById('vpAnsText');
+  el.className = 'vp-ans-text';
+  el.innerHTML = '<div class="vp-think-row"><div class="vp-td"></div><div class="vp-td"></div><div class="vp-td"></div></div>';
+}
+
+function showVPAns(text, animate) {
+  const el = document.getElementById('vpAnsText');
+  el.className = 'vp-ans-text';
+  if (animate && cfg.wordReveal) {
+    el.innerHTML = '';
+    text.split(' ').forEach((w, i) => {
+      const s = document.createElement('span'); s.className = 'wd';
+      s.textContent = w + ' '; s.style.animationDelay = i * 32 + 'ms'; el.appendChild(s);
+    });
+  } else {
+    el.textContent = text;
+  }
+}
+
+/* ── TTS for voice page ── */
+async function vpSpeakAnswer(text) {
+  if (!('speechSynthesis' in window)) { setOrbState('idle'); return; }
+  window.speechSynthesis.cancel();
+  vpSpeaking = true; setOrbState('speak');
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, '').replace(/[🎯🤖📚💼🏛️✈️🎙️📄🛠️🎓🏪💰⚖️🏥🌾🏠🔬🧠☀️🎉👋🙏🌍🔵💡]/g, ''));
+  u.lang = LC[currentLang] || 'en-IN'; u.rate = 0.93; u.pitch = 1.0;
+  const wc = text.split(' ').length; let wi = 0;
+  u.onboundary = e => { if (e.name === 'word') { wi++; document.getElementById('vpProg').style.width = `${wi / wc * 100}%`; } };
+  u.onend = () => { vpSpeaking = false; setOrbState('idle'); setTimeout(() => document.getElementById('vpProg').style.width = '0%', 700); };
+  u.onerror = () => { vpSpeaking = false; setOrbState('idle'); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopVoiceSpeech() {
+  window.speechSynthesis?.cancel();
+  vpSpeaking = false;
+  if (!vpListening && !vpThinking) setOrbState('idle');
+}
+
+function replayVoicePage() {
+  if (vpLastA) vpSpeakAnswer(vpLastA);
+  else toast('No answer to replay yet', 'err');
+}
+
+async function copyVoiceAns() {
+  if (!vpLastA) { toast('No answer to copy', 'err'); return; }
+  try { await navigator.clipboard.writeText(vpLastA); toast('✅ Copied!', 'ok'); } catch { toast('Copy failed', 'err'); }
+}
+
+function shareVoiceWA() {
+  if (!vpLastA) { toast('No answer to share', 'err'); return; }
+  const t = `🤖 *Sahayak Voice AI*\n\n❓ ${vpLastQ}\n\n💡 ${vpLastA}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
+}
+
+function setLangVP(l, btn) {
+  currentLang = l;
+  document.querySelectorAll('.vp-settings-row .lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('vpLangChip').textContent = 'Language · ' + (LN[l] || 'English');
+}
+
+/* ── history ── */
+function addVPHistory(q, a) {
+  vpHistory.unshift({ q, a, time: new Date().toISOString() });
+  if (vpHistory.length > 40) vpHistory.pop();
+  localStorage.setItem('sv_vp_hist', JSON.stringify(vpHistory));
+  renderVPHistory();
+}
+
+function renderVPHistory() {
+  const list = document.getElementById('vpHistList');
+  if (!vpHistory.length) {
+    list.innerHTML = '<div class="vp-empty"><div class="vpe-icon">💬</div><p>Ask your first question to get started!</p></div>';
+    return;
+  }
+  list.innerHTML = vpHistory.map((h, i) => {
+    const dt = new Date(h.time);
+    return `<div class="vph-item" onclick="vpAskQuestion('${h.q.replace(/'/g, "\\'")}')">
+      <div class="vph-q">❓ ${h.q.slice(0, 90)}${h.q.length > 90 ? '…' : ''}</div>
+      <div class="vph-a">${h.a}</div>
+      <div class="vph-meta">
+        <button class="vph-btn" onclick="event.stopPropagation();vpAskQuestion('${h.q.replace(/'/g, "\\'")}')">↩ Ask Again</button>
+        <button class="vph-btn" onclick="event.stopPropagation();speak('${h.a.replace(/'/g, "\\'").slice(0, 200)}')">🔊 Play</button>
+        <button class="vph-btn" onclick="event.stopPropagation();navigator.clipboard.writeText('${h.a.replace(/'/g, "\\'")}').then(()=>toast('Copied!','ok'))">📋</button>
+        <span class="vph-time">${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearVPHistory() {
+  if (!confirm('Clear all voice history?')) return;
+  vpHistory = []; localStorage.removeItem('sv_vp_hist'); renderVPHistory();
+  toast('History cleared', 'info');
+}
+
+/* ══════════════════════════════════════════════
+   LOGIN PAGE LOGIC
+══════════════════════════════════════════════ */
+let lpRemember = false;
+
+function lpSwitchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('lpTabLogin').classList.toggle('active', isLogin);
+  document.getElementById('lpTabSignup').classList.toggle('active', !isLogin);
+  document.getElementById('lpLoginForm').style.display  = isLogin ? '' : 'none';
+  document.getElementById('lpSignupForm').style.display = isLogin ? 'none' : '';
+  document.getElementById('lpErr').classList.remove('show');
+}
+
+function lpShowErr(msg) {
+  const el = document.getElementById('lpErr');
+  document.getElementById('lpErrMsg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function lpSetLoading(btnId, on) {
+  const btn = document.getElementById(btnId);
+  if (on) {
+    btn.classList.add('loading');
+    btn.innerHTML = '<div class="lp-submit-spinner"></div><span>Please wait…</span>';
+  } else {
+    btn.classList.remove('loading');
+  }
+}
+
+function lpTogglePass(inputId, iconEl) {
+  const inp = document.getElementById(inputId);
+  if (inp.type === 'password') { inp.type = 'text'; iconEl.textContent = '🙈'; }
+  else { inp.type = 'password'; iconEl.textContent = '👁'; }
+}
+
+function lpToggleRemember() {
+  lpRemember = !lpRemember;
+  document.getElementById('lpRemCheck').classList.toggle('checked', lpRemember);
+}
+
+function lpForgot() {
+  const email = document.getElementById('lpEmail').value.trim();
+  if (email) toast('✉️ Password reset link sent to ' + email, 'ok');
+  else toast('Enter your email first, then click Forgot Password', 'err');
+}
+
+function lpCheckStrength(val) {
+  const bars = [document.getElementById('sb1'), document.getElementById('sb2'), document.getElementById('sb3'), document.getElementById('sb4')];
+  bars.forEach(b => { b.className = 'lp-sbar'; });
+  if (!val) return;
+  let score = 0;
+  if (val.length >= 6)  score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const cls = score <= 1 ? 'weak' : score === 2 ? 'ok' : 'good';
+  bars.slice(0, score).forEach(b => b.classList.add(cls));
+}
+
+function lpDoLogin() {
+  const email = document.getElementById('lpEmail').value.trim();
+  const pass  = document.getElementById('lpPass').value;
+  if (!email || !email.includes('@')) { lpShowErr('Please enter a valid email address'); return; }
+  if (!pass) { lpShowErr('Please enter your password'); return; }
+
+  lpSetLoading('lpLoginBtn', true);
+  // Simulate async login
+  setTimeout(() => {
+    lpSetLoading('lpLoginBtn', false);
+    document.getElementById('lpLoginBtn').innerHTML = '<span>Sign In</span><span>→</span>';
+    currentUser = {
+      name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+      email,
+      since: new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }),
+      joinDate: new Date().toISOString()
+    };
+    localStorage.setItem('sv_user', JSON.stringify(currentUser));
+    updateNavUser();
+    toast('✅ Welcome back, ' + currentUser.name + '!', 'ok');
+    nav('profile');
+  }, 900);
+}
+
+function lpDoSignup() {
+  const name  = document.getElementById('lpSName').value.trim();
+  const email = document.getElementById('lpSEmail').value.trim();
+  const pass  = document.getElementById('lpSPass').value;
+  const lang  = document.getElementById('lpSLang').value;
+  if (!name)  { lpShowErr('Please enter your full name'); return; }
+  if (!email || !email.includes('@')) { lpShowErr('Please enter a valid email address'); return; }
+  if (!pass || pass.length < 6) { lpShowErr('Password must be at least 6 characters'); return; }
+
+  lpSetLoading('lpSignupBtn', true);
+  setTimeout(() => {
+    lpSetLoading('lpSignupBtn', false);
+    document.getElementById('lpSignupBtn').innerHTML = '<span>Create Free Account</span><span>→</span>';
+    currentUser = { name, email, lang, since: new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }), joinDate: new Date().toISOString() };
+    localStorage.setItem('sv_user', JSON.stringify(currentUser));
+    currentLang = lang;
+    // sync lang buttons
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    updateNavUser();
+    toast('🎉 Account created! Welcome to Sahayak AI, ' + name + '!', 'ok');
+    nav('profile');
+  }, 1000);
+}
+
+function lpSocialAuth(provider) {
+  const providerNames = { Google: 'Google', Phone: 'Phone', Facebook: 'Facebook', Apple: 'Apple' };
+  const fakeEmails    = { Google: 'user@gmail.com', Phone: 'user@phone.com', Facebook: 'user@facebook.com', Apple: 'user@icloud.com' };
+  lpSetLoading('lpLoginBtn', true);
+  setTimeout(() => {
+    lpSetLoading('lpLoginBtn', false);
+    document.getElementById('lpLoginBtn').innerHTML = '<span>Sign In</span><span>→</span>';
+    currentUser = {
+      name: provider + ' User', email: fakeEmails[provider] || provider.toLowerCase() + '@auth.com',
+      since: new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long' }),
+      joinDate: new Date().toISOString(), provider
+    };
+    localStorage.setItem('sv_user', JSON.stringify(currentUser));
+    updateNavUser();
+    toast('✅ Signed in with ' + providerNames[provider] + '!', 'ok');
+    nav('profile');
+  }, 700);
+}
+
+function lpDoSignout() {
+  currentUser = null;
+  localStorage.removeItem('sv_user');
+  updateNavUser();
+  // also update old modal if open
+  if (document.getElementById('authOverlay').classList.contains('open')) {
+    showAuthPanel(); switchAuthTab('login');
+  }
+  toast('You have been signed out', 'info');
+  nav('home');
+}
+
+// navUserClick — goes to login page if not logged in, profile if logged in
+function navUserClick() {
+  if (currentUser) nav('profile');
+  else nav('login');
+}
+
+// openLogin still works for inline modal trigger
+function openLogin() {
+  navUserClick();
+}
+
+function editProfile() {
+  toast('Profile editing coming soon!', 'info');
+}
+
+function renderProfilePage() {
+  if (!currentUser) return;
+  const u = currentUser;
+  // Header
+  document.getElementById('profAvLg').textContent      = u.name[0].toUpperCase();
+  document.getElementById('profInfoName').textContent  = u.name;
+  document.getElementById('profInfoEmail').textContent = u.email;
+  document.getElementById('profPageTitle').textContent = 'Welcome back, ' + u.name.split(' ')[0] + '!';
+  document.getElementById('profSinceBadge').textContent = 'Since ' + (u.since || 'Today');
+  document.getElementById('profLangBadge').textContent  = (u.lang || currentLang || 'en').toUpperCase();
+  // Stats
+  const vpH = JSON.parse(localStorage.getItem('sv_vp_hist') || '[]');
+  document.getElementById('profStatQ').textContent = aiHistory.length + vpH.length;
+  document.getElementById('profStatV').textContent = vpH.length;
+  document.getElementById('profStatC').textContent = careerHistory.filter(m => m.role === 'user').length;
+  const joinDate = u.joinDate ? new Date(u.joinDate) : new Date();
+  const daysActive = Math.max(1, Math.floor((new Date() - joinDate) / 86400000) + 1);
+  document.getElementById('profStatD').textContent = daysActive;
+  // Cards
+  document.getElementById('profCardName').textContent  = u.name;
+  document.getElementById('profCardEmail').textContent = u.email;
+  document.getElementById('profCardSince').textContent = u.since || 'Today';
+  // History
+  const allHist = [...aiHistory.filter(m=>m.role==='user').slice(0,5)];
+  const vpHist  = vpH.slice(0, 5);
+  const histEl  = document.getElementById('profHistList');
+  if (!allHist.length && !vpHist.length) {
+    histEl.innerHTML = '<div class="prof-no-hist">No conversations yet. Start chatting!</div>';
+  } else {
+    histEl.innerHTML = vpHist.map(h =>
+      `<div class="prof-hist-item" onclick="nav('voice')">
+         <span style="flex-shrink:0">🎤</span>
+         <span>${h.q.slice(0, 70)}${h.q.length > 70 ? '…' : ''}</span>
+       </div>`
+    ).join('') + allHist.map(m =>
+      `<div class="prof-hist-item" onclick="nav('ai')">
+         <span style="flex-shrink:0">🤖</span>
+         <span>${m.content.slice(0, 70)}${m.content.length > 70 ? '…' : ''}</span>
+       </div>`
+    ).join('');
+  }
+}
+
+/* ══════════════════════════════════════════════
+   INIT UPDATES
+══════════════════════════════════════════════ */
+const _origNav = nav;
+function nav(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  document.getElementById('nl-' + id)?.classList.add('active');
+  document.getElementById('nl-voice')?.classList.toggle('active', id === 'voice');
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo(0, 0);
+  // special page handlers
+  if (id === 'knowledge') renderKnowledge();
+  if (id === 'profile') {
+    if (!currentUser) { nav('login'); return; }
+    renderProfilePage();
+  }
+  if (id === 'login' && currentUser) { nav('profile'); return; }
+}
+
+// cfg.wordReveal default
+cfg.wordReveal = true;
+
+// Add Space key for voice page listening
+const _origKeydown = document.onkeydown;
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && document.activeElement === document.body) {
+    if (document.getElementById('page-voice').classList.contains('active')) {
+      e.preventDefault(); toggleVoicePage();
+    }
+  }
+  if (e.code === 'Escape') {
+    stopVPListen(); stopVoiceSpeech(); closeLogin();
+  }
+}, true);
+
+/* Call on load */
+document.addEventListener('DOMContentLoaded', () => {
+  buildVPQuick();
+  renderVPHistory();
+  renderPosts();
+  renderKnowledge();
+  if (currentUser) updateNavUser();
+  setTimeout(() => toast('💡 Press Space to speak · Click Sign In to save history', 'info'), 1400);
+});
+</script>
+</body>
+</html>
